@@ -1,0 +1,25 @@
+@theme {
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-ink: #1c1a17;
+  --color-muted: #6f6a62;
+  --color-line: #e5e1da;
+  --color-sand: #f0ece5;
+  --color-accent: #8a6d4b;
+  --color-danger: #a8322d;
+  --color-success: #2f6b46;
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

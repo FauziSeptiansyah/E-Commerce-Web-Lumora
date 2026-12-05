@@ -1,69 +1,55 @@
-# React + TypeScript + Vite
+# Lumora
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Toko busana online: Next.js, React, Tailwind CSS, dua bahasa (Indonesia dan Inggris).
 
-Currently, two official plugins are available:
+## Menjalankan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Butuh Node.js 22 atau lebih baru.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Buka alamat `Local:` yang tampil di terminal (biasanya http://localhost:3000; jika port itu terpakai, Next.js memilih port lain).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | mode pengembangan |
+| `npm run build` | build produksi |
+| `npm start` | menjalankan hasil build |
+| `npm run lint` | cek lint |
+| `npm run typecheck` | cek tipe |
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Struktur
+
 ```
+apps/web/src/
+  app/[locale]/      Halaman saja (routing): (shop), (account), (focus)
+  features/<domain>/ catalog, cart, wishlist, order, account, auth, content
+    components/      Tampilan milik domain
+    hooks/           React hooks
+    stores/          State di browser (zustand)
+    services/        Akses data; nanti diganti panggilan HTTP
+    data/            Data dummy
+    types/           Tipe khusus domain
+    utils/           Fungsi murni
+    constants/       Nilai tetap
+  components/        Dipakai lintas domain: layout/, common/, forms/
+  hooks/ lib/ config/ i18n/
+apps/web/messages/   Teks Indonesia dan Inggris
+packages/ui/         Base component dan design token
+packages/types/      Kontrak data per domain, dipakai bersama backend
+packages/config/     Konfigurasi TypeScript
+```
+
+Sub-folder hanya dibuat jika ada isinya. Halaman di `app/` merangkai komponen;
+logika ditaruh di `features/`.
+
+## Status
+
+Data masih dummy dan belum ada backend. Login, pembayaran, voucher, dan buletin belum berfungsi.
+Keranjang dan wishlist disimpan di browser.
+
+Saat backend (`services/`) dibuat, ganti isi fungsi di `features/*/services/` dengan panggilan HTTP.
+Harga dan stok wajib divalidasi ulang di server.

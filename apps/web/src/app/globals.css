@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@lumora/ui/styles.css";
+@source "../../../../packages/ui/src";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}

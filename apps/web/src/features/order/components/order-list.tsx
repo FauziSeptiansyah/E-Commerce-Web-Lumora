@@ -1,0 +1,47 @@
+"use client";
+
+import type { OrderStatus } from "@lumora/types";
+import { Button, Card, cn, EmptyState } from "@lumora/ui";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { formatDate, formatRupiah } from "@/lib/format";
+import type { OrderDetail } from "@/features/order/types/order";
+
+const statuses: OrderStatus[] = ["awaitingPayment", "packed", "shipping", "completed"];
+
+export function OrderList({ orders }: { orders: OrderDetail[] }) {
+  const t = useTranslations("order");
+  const locale = useLocale();
+  const [active, setActive] = useState<OrderStatus>("awaitingPayment");
+  const visible = orders.filter((o) => o.status === active);
+
+  return (
+    <>
+      <div className="-mx-4 mb-4 flex gap-5 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0">
+        {statuses.map((status) => (
+          <button key={status} type="button" aria-pressed={status === active} onClick={() => setActive(status)}
+            className={cn("min-h-11 shrink-0 border-b-2 text-sm", status === active ? "border-ink font-semibold" : "border-transparent text-muted")}>
+            {t(`status.${status}`)}
+          </button>
+        ))}
+      </div>
+      {visible.length === 0 ? (
+        <EmptyState title={t("empty")} />
+      ) : (
+        <ul className="space-y-3">
+          {visible.map((order) => (
+            <li key={order.invoice}>
+              <Card className="space-y-2">
+                <p className="text-xs text-muted">{formatDate(order.createdAt, locale)} · {t(`status.${order.status}`)}</p>
+                <h2 className="break-all text-sm font-semibold">{order.invoice}</h2>
+                <p className="text-sm">{t("total")}: {formatRupiah(order.total)}</p>
+                <Button asChild variant="outline"><Link href={`/order-status/${order.invoice}`}>{t("detail")}</Link></Button>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}

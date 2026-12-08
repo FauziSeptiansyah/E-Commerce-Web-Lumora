@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Inter, Jost } from "next/font/google";
 import type { ReactNode } from "react";
+import { SplashGuard } from "@/components/splash/splash-guard";
+import { SplashScreen } from "@/components/splash/splash-screen";
 import { routing } from "@/i18n/routing";
 import { initPage, type LocaleParams } from "@/lib/page";
 import "../globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-cormorant" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const jost = Jost({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-jost" });
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
@@ -21,9 +23,13 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: ReactNode }) {
   const { locale } = await initPage({ params });
   return (
-    <html lang={locale} className={`${manrope.variable} ${cormorant.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${jost.variable}`} suppressHydrationWarning>
       <body className="font-sans">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <SplashGuard />
+        <NextIntlClientProvider>
+          <SplashScreen />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

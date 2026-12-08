@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Fragment, ViewTransition } from "react";
 import { Breadcrumb } from "@/components/common/breadcrumb";
 import { AddToCart } from "@/features/cart/components/add-to-cart";
 import { getProduct, listProducts } from "@/features/catalog/services/catalog-service";
@@ -41,11 +42,16 @@ export default async function ProductPage(props: Props) {
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr] md:gap-10">
         {/* Swipeable gallery on phones, side by side on larger screens. */}
         <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto sm:mx-0 md:grid md:grid-cols-2 md:self-start">
-          {[product.images.primary, product.images.hover].map((image, index) => (
-            <div key={image.src} className="relative aspect-[3/4] w-[88%] shrink-0 snap-center bg-sand md:w-auto">
-              <Image src={image} alt={`${product.name} ${index + 1}`} fill priority={index === 0} sizes="(min-width: 768px) 30vw, 88vw" className="object-cover" />
-            </div>
-          ))}
+          {[product.images.primary, product.images.hover].map((image, index) => {
+            const frame = (
+              <div data-fly-source={index === 0 || undefined} className="relative aspect-[3/4] w-[88%] shrink-0 snap-center bg-sand md:w-auto">
+                <Image src={image} alt={`${product.name} ${index + 1}`} fill priority={index === 0} loading="eager" sizes="(min-width: 768px) 30vw, 88vw" className="object-cover" />
+              </div>
+            );
+            return index === 0
+              ? <ViewTransition key={image.src} name={`product-${product.id}`} share="morph" default="none">{frame}</ViewTransition>
+              : <Fragment key={image.src}>{frame}</Fragment>;
+          })}
         </div>
 
         <div className="space-y-5 md:sticky md:top-24 md:self-start">

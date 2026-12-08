@@ -26,7 +26,8 @@
     "viewAll": "View all",
     "latest": "Latest",
     "lowestPrice": "Lowest price",
-    "available": "In stock"
+    "available": "In stock",
+    "bag": "Bag"
   },
   "footer": {
     "shop": "Shop",
@@ -42,17 +43,45 @@
     "subscribe": "Submit"
   },
   "home": {
-    "heroTitle": "Where light meets style",
+    "heroTitle": "Everyday uniform.",
     "shopNow": "Shop now",
-    "bestSeller": "Best sellers",
-    "newArrivals": "New arrivals",
     "viewAll": "View all",
     "manifesto": "Our technical innovation and elevated silhouettes were made to redefine how you move through the world.",
-    "worldwide": "The worldwide collection is live",
     "offer": "Our exclusive offer",
     "earlyAccess": "Early Access",
     "offerText": "Join today for free and get early access to drops, members-only benefits and much more.",
-    "join": "Join now"
+    "join": "Join now",
+    "previous": "Previous model",
+    "next": "Next model",
+    "viewProduct": "View product",
+    "drag": "Drag",
+    "heroEyebrow": "Collection / SS27",
+    "heroText": "Heavyweight basics and easy outer layers, cut for warm days and long nights.",
+    "hint": "Drag to explore",
+    "scrollDown": "Scroll to discover",
+    "shopTitle": "Shop the pieces",
+    "sample": "Sample product names and prices.",
+    "all": "All",
+    "filter": "Filter products",
+    "journalTitle": "Slow mornings, sharp lines.",
+    "journalLabel": "Journal 04 — The linen edit",
+    "journalText": "Breathable overshirts and relaxed trousers, made for long weekends in the city.",
+    "journalCta": "Read the edit",
+    "menswear": "Menswear",
+    "womenswear": "Womenswear",
+    "collections": "The collections",
+    "lookbook": "Lookbook",
+    "lookbookText": "Four stories shot across Java: neon nights, rock gardens, forest floors and quiet houses.",
+    "madeIn": "Made in Indonesia",
+    "quote": "Designed slowly. Worn everywhere.",
+    "storesTitle": "Visit the stores",
+    "ticker": {
+      "0": "Free shipping over Rp 600.000",
+      "1": "New drop every Friday",
+      "2": "Cut and sewn in Indonesia",
+      "3": "14-day returns",
+      "4": "Heavyweight cotton, built to last"
+    }
   },
   "catalog": {
     "title": "All Products",
@@ -94,7 +123,10 @@
     "sizeChartText": "The size chart is not available yet. Contact us for help.",
     "delivery": "Delivery & returns",
     "deliveryText": "Orders ship within 5–7 business days. Exchanges or returns can be requested within 14 days; sale items are not eligible.",
-    "related": "You might also like"
+    "related": "You might also like",
+    "quickView": "Quick view",
+    "onModel": "On model",
+    "fullDetail": "Full details"
   },
   "wishlist": {
     "title": "Wishlist",
@@ -115,7 +147,10 @@
     "increase": "Increase quantity",
     "subtotal": "Subtotal",
     "shippingNote": "Shipping is calculated at checkout.",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "added": "Added to cart",
+    "close": "Close",
+    "viewCart": "View cart"
   },
   "voucher": {
     "code": "Voucher code",
@@ -246,7 +281,7 @@
   },
   "search": {
     "open": "Search products",
-    "placeholder": "Search name, colour or code",
+    "placeholder": "Search products…",
     "close": "Cancel",
     "found": "{count, plural, one {# product} other {# products}} found.",
     "none": "No results for “{query}”.",
@@ -254,6 +289,7 @@
     "quick": "Quick links",
     "suggested": "Suggested for you",
     "results": "Results ({count})",
-    "viewAll": "View all results"
+    "viewAll": "View all results",
+    "popular": "Popular"
   }
 }

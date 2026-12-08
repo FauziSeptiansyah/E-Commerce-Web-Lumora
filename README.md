@@ -37,6 +37,12 @@ apps/web/src/
     constants/       Nilai tetap
   components/        Dipakai lintas domain: layout/, common/, forms/
   hooks/ lib/ config/ i18n/
+apps/web/src/assets/images/
+  brand/             Logo
+  banners/           Banner lebar
+  products/          product-N (utama) dan product-N-detail (hover)
+  models/            Model berlatar transparan untuk carousel; model-N = product-N
+  campaigns/ collections/ stores/
 apps/web/messages/   Teks Indonesia dan Inggris
 packages/ui/         Base component dan design token
 packages/types/      Kontrak data per domain, dipakai bersama backend

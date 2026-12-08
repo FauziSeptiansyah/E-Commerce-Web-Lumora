@@ -15,10 +15,10 @@ export default async function StoresPage(props: LocaleParams) {
       <Breadcrumb items={[{ label: t("title") }]} />
       <PageTitle>{t("title")}</PageTitle>
       <ul className="grid gap-10 sm:grid-cols-2">
-        {(await listStores()).map((store) => (
+        {(await listStores()).map((store, index) => (
           <li key={store.id}>
             <div className="relative aspect-[4/3] bg-sand">
-              <Image src={store.image} alt={store.name} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+              <Image src={store.image} alt={store.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="mt-4 space-y-3 text-sm">
               <h2 className="font-serif text-2xl">{store.name}</h2>

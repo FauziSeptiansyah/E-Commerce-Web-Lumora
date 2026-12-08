@@ -4,7 +4,7 @@ import { cn } from "./cn";
 
 // text-base on mobile stops iOS from zooming into focused fields.
 const control =
-  "h-12 w-full rounded-none border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-ink md:text-sm";
+  "h-12 w-full rounded-xl border border-line bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-ink md:text-sm";
 
 type FieldProps = { label: string; hint?: string; hideLabel?: boolean };
 

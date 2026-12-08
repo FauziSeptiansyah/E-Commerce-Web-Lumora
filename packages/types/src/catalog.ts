@@ -2,7 +2,7 @@ import type { LocalizedText, ImageAsset } from "./common";
 
 export type Category = "men" | "women";
 
-export type Size = "XS" | "S" | "M" | "L";
+export type Size = "XS" | "S" | "M" | "L" | "XL";
 
 export interface Product {
   id: string;

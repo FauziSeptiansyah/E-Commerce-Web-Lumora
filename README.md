@@ -24,31 +24,23 @@ Buka alamat `Local:` yang tampil di terminal (biasanya http://localhost:3000; ji
 ## Struktur
 
 ```
-apps/web/src/
-  app/[locale]/      Halaman saja (routing): (shop), (account), (focus)
-  features/<domain>/ catalog, cart, wishlist, order, account, auth, content
-    components/      Tampilan milik domain
-    hooks/           React hooks
-    stores/          State di browser (zustand)
-    services/        Akses data; nanti diganti panggilan HTTP
-    data/            Data dummy
-    types/           Tipe khusus domain
-    utils/           Fungsi murni
-    constants/       Nilai tetap
-  components/        Dipakai lintas domain: layout/, common/, forms/
-  hooks/ lib/ config/ i18n/
-apps/web/src/assets/images/
-  brand/             Logo
-  banners/           Banner lebar
-  products/          product-N (utama) dan product-N-detail (hover)
-  models/            Model berlatar transparan untuk carousel; model-N = product-N
-  campaigns/ collections/ stores/
-apps/web/messages/   Teks Indonesia dan Inggris
-packages/ui/         Base component dan design token
-packages/types/      Kontrak data per domain, dipakai bersama backend
-packages/config/     Konfigurasi TypeScript
+app/[locale]/      Halaman saja (routing): (shop), (account), (focus)
+features/<domain>/ home, catalog, cart, wishlist, order, account, auth, content
+  components/      Tampilan milik domain
+  hooks/ stores/   React hooks dan state di browser (zustand)
+  services/        Akses data; nanti diganti panggilan HTTP
+  data/            Data dummy
+  types/ utils/    Tipe khusus domain dan fungsi murni
+components/        Dipakai lintas domain: ui/ (base component), layout/, common/, forms/, motion/, splash/
+types/             Bentuk data per domain
+hooks/ lib/ config/ i18n/
+assets/images/     banners, products, models, campaigns, collections, stores
+messages/          Teks Indonesia dan Inggris
+public/            File statis
+proxy.ts           Pengarah bahasa (/id, /en)
 ```
 
+Gambar `models/model-N` menampilkan `products/product-N`.
 Sub-folder hanya dibuat jika ada isinya. Halaman di `app/` merangkai komponen;
 logika ditaruh di `features/`.
 
@@ -57,5 +49,5 @@ logika ditaruh di `features/`.
 Data masih dummy dan belum ada backend. Login, pembayaran, voucher, dan buletin belum berfungsi.
 Keranjang dan wishlist disimpan di browser.
 
-Saat backend (`services/`) dibuat, ganti isi fungsi di `features/*/services/` dengan panggilan HTTP.
+Saat backend sudah ada (repo terpisah), ganti isi fungsi di `features/*/services/` dengan panggilan HTTP.
 Harga dan stok wajib divalidasi ulang di server.

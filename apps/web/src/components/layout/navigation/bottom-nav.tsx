@@ -25,7 +25,7 @@ export function BottomNav() {
         return (
           <Link key={key} href={href} aria-current={active ? "page" : undefined}
             className={cn("relative flex flex-col items-center justify-center gap-1 text-[10px]", active ? "font-bold text-ink" : "text-muted")}>
-            <span className="relative px-2"><Icon className="size-5" />{key === "cart" && <span className="absolute -top-1.5 right-0"><CartCount /></span>}</span>
+            <span className="relative px-2" data-cart-target={key === "cart" || undefined}><Icon className="size-5" />{key === "cart" && <span className="absolute -top-1.5 right-0"><CartCount /></span>}</span>
             {t(key)}
           </Link>
         );

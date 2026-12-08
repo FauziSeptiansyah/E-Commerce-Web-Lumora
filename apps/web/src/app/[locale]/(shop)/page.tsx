@@ -1,67 +1,60 @@
 import { Button, Container, SectionHeading } from "@lumora/ui";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import hero from "@/assets/images/MainBanner.jpg";
-import banner from "@/assets/images/SeccondBanner.jpg";
+import { HorizontalScroll } from "@/components/motion/horizontal-scroll";
+import { ScrollWords } from "@/components/motion/scroll-words";
 import { listProducts } from "@/features/catalog/services/catalog-service";
-import { ProductGrid } from "@/features/catalog/components/product-grid";
-import { listCampaigns } from "@/features/content/services/content-service";
+import { listCampaigns, listCollections, listStores } from "@/features/content/services/content-service";
+import { DepartmentSplit } from "@/features/home/components/department-split";
+import { HeroCarousel } from "@/features/home/components/hero-carousel";
+import { JoinBanner } from "@/features/home/components/join-banner";
+import { Lookbook } from "@/features/home/components/lookbook";
+import { QuoteBanner } from "@/features/home/components/quote-banner";
+import { ShopSection } from "@/features/home/components/shop-section";
+import { StoreList } from "@/features/home/components/store-list";
+import { Ticker } from "@/features/home/components/ticker";
+import { ZoomEditorial } from "@/features/home/components/zoom-editorial";
+import { heroSlides } from "@/features/home/data/hero-slides";
 import { Link } from "@/i18n/navigation";
 import { initPage, type LocaleParams } from "@/lib/page";
 
 export default async function HomePage(props: LocaleParams) {
   await initPage(props);
   const t = await getTranslations("home");
-  const [products, newest, campaigns] = await Promise.all([listProducts(), listProducts({ sort: "newest" }), listCampaigns()]);
+  const [products, campaigns, collections, stores] = await Promise.all([listProducts(), listCampaigns(), listCollections(), listStores()]);
+
+  const slides = heroSlides.flatMap(({ productId, ...slide }) => {
+    const product = products.find((p) => p.id === productId);
+    return product ? [{ ...slide, product }] : [];
+  });
 
   return (
-    <div className="space-y-16 md:space-y-24">
-      <section className="relative h-[72svh] min-h-96 md:h-[80svh]">
-        <Image src={hero} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-        <Container className="absolute inset-x-0 bottom-0 pb-8 text-white md:pb-14">
-          <h1 className="mb-5 max-w-xl font-serif text-4xl leading-tight md:text-6xl">{t("heroTitle")}</h1>
-          <Button asChild variant="light" size="lg"><Link href="/product">{t("shopNow")}</Link></Button>
-        </Container>
-      </section>
-
-      <Container>
-        <SectionHeading title={t("bestSeller")} action={<Button asChild variant="link" size="inline"><Link href="/product">{t("viewAll")}</Link></Button>} />
-        <ProductGrid products={products.slice(0, 4)} />
+    <>
+      <HeroCarousel slides={slides} />
+      <Ticker items={(["0", "1", "2", "3", "4"] as const).map((key) => t(`ticker.${key}`))} />
+      <ShopSection products={products} />
+      <Container className="pb-16 md:pb-28">
+        <ScrollWords text={t("manifesto")} className="mx-auto max-w-4xl text-center font-serif text-3xl leading-snug md:text-5xl" />
       </Container>
-
-      <Container>
-        <p className="mx-auto mb-8 max-w-3xl text-center font-serif text-2xl leading-snug md:text-3xl">{t("manifesto")}</p>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:grid-rows-2">
-          {campaigns.slice(0, 3).map((campaign, index) => (
-            <li key={campaign.id} className={index === 0 ? "col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto" : "aspect-[3/4]"}>
-              <Link href={`/campaign/${campaign.slug}`} className="relative block h-full overflow-hidden bg-sand">
-                <Image src={campaign.image} alt={campaign.title} fill sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"} className="object-cover" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Container>
-
-      <Container>
-        <h2 className="mb-6 text-center font-serif text-2xl md:text-3xl">{t("worldwide")}</h2>
-        <div className="relative md:min-h-[32rem]">
-          <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
-            <Image src={banner} alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
-          </div>
-          <div className="bg-sand p-6 text-center md:absolute md:inset-y-6 md:left-6 md:flex md:w-2/5 md:flex-col md:items-center md:justify-center md:bg-canvas/85 md:backdrop-blur-md">
-            <p className="text-xs uppercase tracking-widest text-muted">{t("offer")}</p>
-            <h3 className="my-3 font-serif text-3xl">{t("earlyAccess")}</h3>
-            <p className="mb-5 max-w-sm text-sm text-muted">{t("offerText")}</p>
-            <Button asChild><Link href="/sign-up">{t("join")}</Link></Button>
-          </div>
-        </div>
-      </Container>
-
-      <Container>
-        <SectionHeading title={t("newArrivals")} />
-        <ProductGrid products={newest.slice(0, 4)} />
-      </Container>
-    </div>
+      <ZoomEditorial />
+      <DepartmentSplit />
+      <HorizontalScroll
+        className="bg-ink py-16 text-canvas md:py-0"
+        heading={<Container><SectionHeading title={t("collections")} action={<Button asChild variant="link" size="inline" className="text-canvas"><Link href="/collection">{t("viewAll")}</Link></Button>} /></Container>}
+      >
+        {collections.map((item) => (
+          <Link key={item.id} href="/collection" className="group w-[72vw] shrink-0 snap-center md:w-[min(28vw,24rem,46vh)]">
+            <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+              <Image src={item.image} alt={item.title} fill sizes="(min-width: 768px) 28vw, 72vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            </span>
+            <span className="mt-3 block text-sm">{item.title}</span>
+          </Link>
+        ))}
+      </HorizontalScroll>
+      <Lookbook stories={campaigns} />
+      <QuoteBanner />
+      <StoreList stores={stores} />
+      <JoinBanner />
+    </>
   );
 }

@@ -1,13 +1,42 @@
 @theme {
-  --color-canvas: #faf9f7;
+  --color-canvas: #f4f2ee;
   --color-surface: #ffffff;
-  --color-ink: #1c1a17;
+  --color-ink: #141414;
   --color-muted: #6f6a62;
-  --color-line: #e5e1da;
-  --color-sand: #f0ece5;
+  --color-line: #dedbd5;
+  --color-sand: #e9e7e2;
   --color-accent: #8a6d4b;
   --color-danger: #a8322d;
   --color-success: #2f6b46;
+
+  --animate-fade-in: fade-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-out: fade-out 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-in-left: in-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-out-left: out-left 0.25s ease-in forwards;
+  --animate-in-right: in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-out-right: out-right 0.25s ease-in forwards;
+  --animate-in-bottom: in-bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-out-bottom: out-bottom 0.25s ease-in forwards;
+
+  --animate-letter: letter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-line: line 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-tagline: fade-in 0.7s 0.75s ease-out both;
+  --animate-marquee: marquee 32s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  --animate-curtain: curtain 0.7s 1.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  @keyframes letter { from { opacity: 0; transform: translateY(0.5em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes curtain { to { transform: translateY(-100%); visibility: hidden; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes in-left { from { transform: translateX(-100%); } }
+  @keyframes out-left { to { transform: translateX(-100%); } }
+  @keyframes in-right { from { transform: translateX(100%); } }
+  @keyframes out-right { to { transform: translateX(100%); } }
+  @keyframes in-bottom { from { transform: translateY(100%); } }
+  @keyframes out-bottom { to { transform: translateY(100%); } }
 }
 
 @layer base {
@@ -21,5 +50,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Scroll reveal (see components/common/reveal.tsx). */
+[data-reveal] { transition-property: opacity, transform; transition-duration: 0.7s; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+[data-reveal="hidden"] { opacity: 0; transform: translateY(28px); }
+
+/* Product photo morphing from card to detail page. */
+::view-transition-group(.morph) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-image-pair(.morph) { isolation: isolate; }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Intro splash: skipped on repeat loads and for people who prefer less motion. */
+[data-intro="seen"] .splash { display: none; }
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }

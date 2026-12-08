@@ -26,7 +26,8 @@
     "viewAll": "Lihat semua",
     "latest": "Terbaru",
     "lowestPrice": "Harga terendah",
-    "available": "Stok tersedia"
+    "available": "Stok tersedia",
+    "bag": "Tas"
   },
   "footer": {
     "shop": "Belanja",
@@ -42,17 +43,45 @@
     "subscribe": "Kirim"
   },
   "home": {
-    "heroTitle": "Di mana cahaya bertemu gaya",
+    "heroTitle": "Seragam sehari-hari.",
     "shopNow": "Belanja sekarang",
-    "bestSeller": "Terlaris",
-    "newArrivals": "Baru datang",
     "viewAll": "Lihat semua",
     "manifesto": "Inovasi teknis dan siluet elegan kami dibuat untuk mengubah cara Anda bergerak menjelajahi dunia.",
-    "worldwide": "Koleksi mendunia telah hadir",
     "offer": "Penawaran eksklusif",
     "earlyAccess": "Akses Awal",
     "offerText": "Gabung gratis hari ini untuk akses awal ke rilisan baru, keuntungan khusus anggota, dan banyak lagi.",
-    "join": "Gabung sekarang"
+    "join": "Gabung sekarang",
+    "previous": "Model sebelumnya",
+    "next": "Model berikutnya",
+    "viewProduct": "Lihat produk",
+    "drag": "Geser",
+    "heroEyebrow": "Koleksi / SS27",
+    "heroText": "Basic berbahan tebal dan luaran santai, untuk hari yang hangat dan malam yang panjang.",
+    "hint": "Geser untuk menjelajah",
+    "scrollDown": "Gulir ke bawah",
+    "shopTitle": "Pilihan kami",
+    "sample": "Nama dan harga produk masih contoh.",
+    "all": "Semua",
+    "filter": "Saring produk",
+    "journalTitle": "Pagi santai, garis tegas.",
+    "journalLabel": "Jurnal 04 — Edisi linen",
+    "journalText": "Kemeja luar yang sejuk dan celana longgar, untuk akhir pekan panjang di kota.",
+    "journalCta": "Lihat edisinya",
+    "menswear": "Pria",
+    "womenswear": "Wanita",
+    "collections": "Koleksi",
+    "lookbook": "Lookbook",
+    "lookbookText": "Empat cerita dari Jawa: malam neon, taman batu, lantai hutan, dan rumah yang tenang.",
+    "madeIn": "Dibuat di Indonesia",
+    "quote": "Dirancang perlahan. Dipakai di mana saja.",
+    "storesTitle": "Kunjungi toko kami",
+    "ticker": {
+      "0": "Gratis ongkir di atas Rp 600.000",
+      "1": "Rilis baru tiap Jumat",
+      "2": "Dijahit di Indonesia",
+      "3": "Retur 14 hari",
+      "4": "Katun tebal yang awet"
+    }
   },
   "catalog": {
     "title": "Semua Produk",
@@ -94,7 +123,10 @@
     "sizeChartText": "Panduan ukuran belum tersedia. Hubungi kami untuk bantuan.",
     "delivery": "Pengiriman & retur",
     "deliveryText": "Pesanan dikirim dalam 5–7 hari kerja. Penukaran atau retur dapat diajukan dalam 14 hari; barang diskon tidak dapat diretur.",
-    "related": "Anda mungkin juga suka"
+    "related": "Anda mungkin juga suka",
+    "quickView": "Lihat cepat",
+    "onModel": "Dipakai model",
+    "fullDetail": "Detail lengkap"
   },
   "wishlist": {
     "title": "Favorit",
@@ -115,7 +147,10 @@
     "increase": "Tambah jumlah",
     "subtotal": "Subtotal",
     "shippingNote": "Ongkir dihitung saat checkout.",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "added": "Masuk keranjang",
+    "close": "Tutup",
+    "viewCart": "Lihat keranjang"
   },
   "voucher": {
     "code": "Kode voucher",
@@ -246,7 +281,7 @@
   },
   "search": {
     "open": "Cari produk",
-    "placeholder": "Cari nama, warna, atau kode",
+    "placeholder": "Cari produk…",
     "close": "Batal",
     "found": "{count} produk ditemukan.",
     "none": "Tidak ada hasil untuk “{query}”.",
@@ -254,6 +289,7 @@
     "quick": "Pencarian cepat",
     "suggested": "Rekomendasi",
     "results": "Hasil ({count})",
-    "viewAll": "Lihat semua hasil"
+    "viewAll": "Lihat semua hasil",
+    "popular": "Populer"
   }
 }

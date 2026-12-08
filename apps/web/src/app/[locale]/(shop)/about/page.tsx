@@ -1,8 +1,8 @@
 import { Container } from "@lumora/ui";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import store1 from "@/assets/images/Store1.jpg";
-import store2 from "@/assets/images/Store2.jpg";
+import store1 from "@/assets/images/stores/store-1.webp";
+import store2 from "@/assets/images/stores/store-2.webp";
 import { Breadcrumb } from "@/components/common/breadcrumb";
 import { PageTitle } from "@/components/common/page-title";
 import { initPage, type LocaleParams } from "@/lib/page";

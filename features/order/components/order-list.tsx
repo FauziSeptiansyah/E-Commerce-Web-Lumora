@@ -8,13 +8,15 @@ import { Link } from "@/i18n/navigation";
 import { formatDate, formatRupiah } from "@/lib/format";
 import type { OrderDetail } from "@/features/order/types/order";
 
-const statuses: OrderStatus[] = ["awaitingPayment", "packed", "shipping", "completed"];
+type Tab = OrderStatus | "closed";
+const statuses: Tab[] = ["awaitingPayment", "packed", "shipping", "completed", "closed"];
+const CLOSED: OrderStatus[] = ["cancelled", "returnRequested", "refunded"];
 
 export function OrderList({ orders }: { orders: OrderDetail[] }) {
   const t = useTranslations("order");
   const locale = useLocale();
-  const [active, setActive] = useState<OrderStatus>("awaitingPayment");
-  const visible = orders.filter((o) => o.status === active);
+  const [active, setActive] = useState<Tab>("awaitingPayment");
+  const visible = orders.filter((o) => (active === "closed" ? CLOSED.includes(o.status) : o.status === active));
 
   return (
     <>

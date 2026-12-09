@@ -1,7 +1,7 @@
 import type { LocalizedText } from "./common";
 import type { CartLine } from "./cart";
 
-export type OrderStatus = "awaitingPayment" | "packed" | "shipping" | "completed";
+export type OrderStatus = "awaitingPayment" | "packed" | "shipping" | "completed" | "cancelled" | "returnRequested" | "refunded";
 
 export interface Order {
   invoice: string;

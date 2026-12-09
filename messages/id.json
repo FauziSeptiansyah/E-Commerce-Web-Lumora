@@ -208,7 +208,11 @@
       "awaitingPayment": "Menunggu pembayaran",
       "packed": "Dikemas",
       "shipping": "Dikirim",
-      "completed": "Selesai"
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "returnRequested": "Retur diajukan",
+      "refunded": "Dana dikembalikan",
+      "closed": "Batal & retur"
     }
   },
   "account": {

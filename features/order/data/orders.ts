@@ -1,36 +1,43 @@
-import type { Order, Voucher } from "@/types";
+import type { Order, OrderStatus, Voucher } from "@/types";
+import type * as C from "@/data/contract/types";
+import { contract, demoCustomer } from "@/data/contract";
 
-// Dummy records. Recipient details are placeholders, not a real person.
-export const orders: Order[] = [
-  {
-    invoice: "LMA-20250702-249275",
-    status: "awaitingPayment",
-    createdAt: "2025-07-02T09:49:00+07:00",
-    lines: [{ productId: "1", size: "S", quantity: 1 }],
-    shippingCost: 0,
-    discount: 0,
-    courier: "SiCepat REG",
-    trackingNumber: null,
-    recipient: { address: "Jl. Contoh No. 1, Depok, Jawa Barat 16400, Indonesia", phone: "0800-0000-0000" },
-  },
-  {
-    invoice: "LMA-20250615-118204",
-    status: "completed",
-    createdAt: "2025-06-15T14:10:00+07:00",
-    lines: [{ productId: "5", size: "M", quantity: 2 }],
-    shippingCost: 0,
-    discount: 0,
-    courier: "JNE REG",
-    trackingNumber: "CONTOH-000123",
-    recipient: { address: "Jl. Contoh No. 1, Depok, Jawa Barat 16400, Indonesia", phone: "0800-0000-0000" },
-  },
-];
+// Status kontrak (snake_case, 7 nilai) → status web.
+const STATUS: Record<C.OrderStatus, OrderStatus> = {
+  pending_payment: "awaitingPayment",
+  packed: "packed",
+  shipped: "shipping",
+  completed: "completed",
+  cancelled: "cancelled",
+  return_requested: "returnRequested",
+  refunded: "refunded",
+};
 
-export const vouchers: Voucher[] = [
-  {
-    code: "DV-F140",
-    percentOff: 25,
-    validUntil: "2027-01-20",
-    title: { id: "Diskon ongkir untuk pembelian pertama", en: "Delivery discount on your first purchase" },
-  },
-];
+const methods = new Map(contract.shippingMethods.map((m) => [m.id, m]));
+
+// Pesanan milik pelanggan demo, terbaru dulu. Harga memakai salinan saat transaksi (orderItems).
+export const orders: Order[] = contract.orders
+  .filter((o) => o.customerId === demoCustomer.id)
+  .sort((a, b) => b.placedAt.localeCompare(a.placedAt))
+  .map((o) => {
+    const shipment = contract.shipments.find((s) => s.orderId === o.id);
+    const method = shipment && methods.get(shipment.methodId);
+    return {
+      invoice: o.orderNumber,
+      status: STATUS[o.status],
+      createdAt: o.placedAt,
+      lines: contract.orderItems
+        .filter((i) => i.orderId === o.id)
+        .map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity, unitPrice: i.finalUnitPrice })),
+      shippingCost: o.shippingFee,
+      discount: o.voucherDiscount + o.memberDiscount + o.shippingDiscount,
+      courier: method ? `${method.courierName} ${method.serviceName.toUpperCase()}` : "",
+      trackingNumber: shipment?.trackingNumber ?? null,
+      recipient: { address: [o.shippingAddress.street, o.shippingAddress.city, o.shippingAddress.province, o.shippingAddress.postalCode].join(", "), phone: o.shippingAddress.phone },
+    };
+  });
+
+// Web hanya menampilkan voucher persen. Voucher nominal/ongkir belum punya tampilan.
+export const vouchers: Voucher[] = contract.vouchers
+  .filter((v) => v.isActive && v.discountType === "percent" && Date.parse(v.endsAt) > Date.now())
+  .map((v) => ({ code: v.code, percentOff: v.value, validUntil: v.endsAt.slice(0, 10), title: v.title }));

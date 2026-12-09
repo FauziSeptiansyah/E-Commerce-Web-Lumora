@@ -208,7 +208,11 @@
       "awaitingPayment": "Awaiting payment",
       "packed": "Packed",
       "shipping": "In delivery",
-      "completed": "Completed"
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "returnRequested": "Return requested",
+      "refunded": "Refunded",
+      "closed": "Cancelled & returns"
     }
   },
   "account": {

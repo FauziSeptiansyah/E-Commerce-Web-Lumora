@@ -21,7 +21,7 @@ async function withTotals(order: Order): Promise<OrderDetail> {
   const products = await listProducts();
   const items = order.lines.flatMap((line) => {
     const product = products.find((p) => p.id === line.productId);
-    return product ? [{ ...line, product, total: finalPrice(product) * line.quantity }] : [];
+    return product ? [{ ...line, product, total: (line.unitPrice ?? finalPrice(product)) * line.quantity }] : [];
   });
   const subtotal = items.reduce((sum, item) => sum + item.total, 0);
   return { ...order, items, subtotal, total: subtotal + order.shippingCost - order.discount };

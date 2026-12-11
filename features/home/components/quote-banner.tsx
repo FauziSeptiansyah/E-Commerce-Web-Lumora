@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import photo from "@/assets/images/banners/quote.webp";
+import type { ImageAsset } from "@/types";
 import { Link } from "@/i18n/navigation";
 
-export function QuoteBanner() {
+export function QuoteBanner({ image }: { image?: ImageAsset }) {
   const t = useTranslations("home");
   return (
     <section className="relative flex h-[88svh] min-h-[34rem] items-end overflow-hidden px-5 pb-12 text-surface md:items-center md:justify-end md:px-[5vw] md:pb-0">
-      <Image src={photo} alt="" fill sizes="100vw" className="object-cover object-[40%_50%]" />
+      {image && <Image src={image} alt="" fill sizes="100vw" className="object-cover object-[40%_50%]" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/5 md:bg-gradient-to-l" />
       <div className="relative max-w-xl">
         <p className="text-xs font-medium uppercase tracking-[0.14em]">{t("madeIn")}</p>

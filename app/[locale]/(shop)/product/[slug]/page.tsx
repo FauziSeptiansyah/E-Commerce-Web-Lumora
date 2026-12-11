@@ -13,7 +13,8 @@ import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { formatRupiah } from "@/lib/format";
 import { initPage, type LocaleParams } from "@/lib/page";
-import { SITE } from "@/config/site";
+import { listReviews, listSizeGuide } from "@/features/content/services/content-service";
+import { getSite } from "@/lib/site";
 
 type Props = LocaleParams<{ slug: string }>;
 
@@ -38,6 +39,8 @@ export default async function ProductPage(props: Props) {
 
   const t = await getTranslations("product");
   const catalog = await getTranslations("catalog");
+  const SITE = await getSite();
+  const [reviews, sizeGuide] = await Promise.all([listReviews(slug), listSizeGuide()]);
   const related = (await listProducts({ category: product.category })).filter((p) => p.id !== product.id);
 
   return (
@@ -79,11 +82,32 @@ export default async function ProductPage(props: Props) {
 
           <div>
             <AccordionItem title={t("detail")}>{product.description[locale]} ({product.weightGram} g)</AccordionItem>
-            <AccordionItem title={t("sizeChart")}>{t("sizeChartText")}</AccordionItem>
+            <AccordionItem title={t("sizeChart")}>
+              <p>{t("sizeChartText")}</p>
+              <table className="mt-3 w-full text-left text-xs">
+                <thead><tr><th className="py-1">Size</th><th>{t("chest")} (cm)</th><th>{t("length")} (cm)</th></tr></thead>
+                <tbody>{sizeGuide.map((g) => <tr key={g.id} className="border-t border-line"><td className="py-1">{g.size}</td><td>{g.chestCm}</td><td>{g.lengthCm}</td></tr>)}</tbody>
+              </table>
+            </AccordionItem>
             <AccordionItem title={t("delivery")}>{t("deliveryText")}</AccordionItem>
           </div>
         </div>
       </div>
+
+      <section className="mt-16 max-w-3xl">
+        <SectionHeading title={t("reviews")} />
+        {reviews.length === 0 ? <p className="text-sm text-muted">{t("noReviews")}</p> : (
+          <ul className="divide-y divide-line">
+            {reviews.map((r) => (
+              <li key={r.id} className="space-y-1 py-4 text-sm">
+                <p className="font-semibold">{r.authorName} · {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+                {r.comment && <p>{r.comment}</p>}
+                {r.reply && <p className="text-muted">↳ {r.reply}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section className="mt-16">
         <SectionHeading title={t("related")} />

@@ -39,3 +39,28 @@ export async function setWishlist(productId: string, on: boolean): Promise<strin
   const rows = await meRequest<{ productId: string }[]>("/wishlist").catch(() => null);
   return rows ? rows.map((r) => r.productId) : null;
 }
+
+/** Tulis ulasan untuk satu barang di pesanan yang sudah selesai. */
+export async function submitReview(_: FormState, form: FormData): Promise<FormState> {
+  try {
+    const result = await meRequest("/reviews", { method: "POST", body: { orderItemId: text(form, "orderItemId"), rating: Number(text(form, "rating")), comment: text(form, "comment") } });
+    if (!result) return { error: "Sesi berakhir. Silakan masuk lagi." };
+  } catch (error) {
+    return { error: error instanceof ApiError ? error.message : "Gagal mengirim ulasan." };
+  }
+  revalidatePath("/", "layout");
+  return { error: "", ok: true };
+}
+
+/** Buat tiket bantuan, boleh terkait satu pesanan. */
+export async function createTicket(_: FormState, form: FormData): Promise<FormState> {
+  const orderId = text(form, "orderId");
+  try {
+    const result = await meRequest("/tickets", { method: "POST", body: { subject: text(form, "subject"), message: text(form, "message"), ...(orderId ? { orderId } : {}) } });
+    if (!result) return { error: "Sesi berakhir. Silakan masuk lagi." };
+  } catch (error) {
+    return { error: error instanceof ApiError ? error.message : "Gagal mengirim tiket." };
+  }
+  revalidatePath("/", "layout");
+  return { error: "", ok: true };
+}

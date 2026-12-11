@@ -40,7 +40,8 @@
     "newsletter": "Newsletter",
     "newsletterText": "Join for exclusive updates and offers.",
     "email": "Email address",
-    "subscribe": "Submit"
+    "subscribe": "Submit",
+    "subscribed": "Thanks, you are subscribed."
   },
   "home": {
     "heroTitle": "Everyday uniform.",
@@ -126,7 +127,11 @@
     "related": "You might also like",
     "quickView": "Quick view",
     "onModel": "On model",
-    "fullDetail": "Full details"
+    "fullDetail": "Full details",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "chest": "Chest",
+    "length": "Length"
   },
   "wishlist": {
     "title": "Wishlist",
@@ -161,7 +166,22 @@
     "useBy": "Use by {date}",
     "upTo": "Up to",
     "off": "OFF",
-    "applied": "Voucher applied."
+    "applied": "Voucher applied.",
+    "creditBalance": "Store credit balance",
+    "codeAtCheckout": "Enter voucher codes at checkout.",
+    "noCredit": "No credit history yet.",
+    "reason": {
+      "return": "Return",
+      "goodwill": "Goodwill",
+      "used": "Used",
+      "expired": "Expired"
+    },
+    "available": "Vouchers for you",
+    "noneAvailable": "No vouchers available right now.",
+    "minSpend": "Min. spend {amount}",
+    "percentOff": "{value}% off",
+    "amountOff": "{amount} off",
+    "shippingOff": "{amount} off shipping"
   },
   "checkout": {
     "title": "Checkout",
@@ -247,7 +267,8 @@
     "defaultAddress": "Default",
     "delete": "Delete",
     "edit": "Edit",
-    "addAddress": "Add address"
+    "addAddress": "Add address",
+    "support": "Help"
   },
   "form": {
     "firstName": "First name",
@@ -321,5 +342,27 @@
     "results": "Results ({count})",
     "viewAll": "View all results",
     "popular": "Popular"
+  },
+  "review": {
+    "title": "Write a review",
+    "rating": "Rating",
+    "comment": "Your review",
+    "submit": "Submit review",
+    "done": "Reviewed"
+  },
+  "support": {
+    "title": "Help",
+    "empty": "No support tickets yet.",
+    "new": "New ticket",
+    "subject": "Subject",
+    "order": "Related order",
+    "noOrder": "Not about an order",
+    "message": "Message",
+    "submit": "Send ticket",
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "closed": "Closed"
+    }
   }
 }

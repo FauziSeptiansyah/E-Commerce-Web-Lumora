@@ -1,8 +1,7 @@
 import type { Editorial, Locale, Store } from "@/types";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import { apiGet, mediaIndex, toImage } from "@/lib/api";
-import * as en from "@/features/content/data/legal.en";
-import * as id from "@/features/content/data/legal.id";
+import type { LegalDocument } from "@/types";
 
 async function editorials(type: C.EditorialType): Promise<Editorial[]> {
   const [rows, media] = await Promise.all([apiGet<C.Editorial[]>("editorials"), mediaIndex()]);
@@ -21,9 +20,11 @@ export async function listStores(): Promise<Store[]> {
   return rows.map((s) => ({ id: s.id, name: s.name, venue: s.venue, address: s.address, phone: s.phone, hours: s.openingHours, image: toImage(media, s.image) }));
 }
 
-// Teks hukum masih dari berkas lokal; isi di backend baru placeholder.
-export const getLegal = async (locale: Locale, key: "privacyPolicy" | "termsOfService") =>
-  ({ id, en })[locale][key];
+/** Halaman statis dari backend (/v1/pages/{slug}): about, terms-of-service, privacy-policy. */
+export async function getPage(locale: Locale, slug: "about" | "terms-of-service" | "privacy-policy"): Promise<LegalDocument> {
+  const page = await apiGet<C.Page>(`pages/${slug}`);
+  return { title: page.title[locale], sections: page.content[locale].map((s) => ({ heading: s.heading, content: s.paragraphs })) };
+}
 
 export type HeroSlide = { productId: string; model: ReturnType<typeof toImage>; tint: string };
 
@@ -31,4 +32,29 @@ export type HeroSlide = { productId: string; model: ReturnType<typeof toImage>; 
 export async function listHeroSlides(): Promise<HeroSlide[]> {
   const [rows, media] = await Promise.all([apiGet<C.HeroSlide[]>("hero-slides?channel=web"), mediaIndex()]);
   return rows.map((s) => ({ productId: s.productId, model: toImage(media, s.modelImage), tint: s.tint }));
+}
+
+export type HomeBanners = Partial<Record<C.BannerPlacement, { image: ReturnType<typeof toImage>; link: string }>>;
+
+/** Banner beranda untuk web, per posisi (home_journal, home_menswear, ...). */
+export async function getBanners(): Promise<HomeBanners> {
+  const [rows, media] = await Promise.all([apiGet<C.Banner[]>("banners?channel=web"), mediaIndex()]);
+  const banners: HomeBanners = {};
+  for (const b of rows.sort((a, b) => a.sortOrder - b.sortOrder)) banners[b.placement] ??= { image: toImage(media, b.image), link: b.link };
+  return banners;
+}
+
+/** Teks berjalan di beranda, dalam bahasa yang diminta. */
+export async function listTicker(locale: Locale) {
+  return (await apiGet<C.TickerMessage[]>("ticker-messages")).sort((a, b) => a.sortOrder - b.sortOrder).map((m) => m.text[locale]);
+}
+
+export async function listSizeGuide() {
+  return (await apiGet<C.SizeGuide[]>("size-guides")).filter((g) => !g.categoryId);
+}
+
+export type PublicReview = { id: string; rating: number; comment: string | null; reply: string | null; createdAt: string; authorName: string };
+
+export async function listReviews(slug: string) {
+  return apiGet<PublicReview[]>(`products/${slug}/reviews?limit=20`);
 }

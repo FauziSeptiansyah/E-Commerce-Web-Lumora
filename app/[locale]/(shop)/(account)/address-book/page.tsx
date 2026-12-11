@@ -1,6 +1,6 @@
 import { Button, Card } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import { AddressForm } from "@/features/account/components/address-form";
 import { deleteAddress } from "@/features/account/actions";
 import { initPage, type LocaleParams } from "@/lib/page";

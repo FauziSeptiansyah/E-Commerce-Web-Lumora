@@ -1,5 +1,5 @@
 import type { Category, Product, Size } from "@/types";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import { apiGet, mediaIndex, toImage } from "@/lib/api";
 import { matchesQuery } from "@/features/catalog/utils/search";
 import type { SortKey } from "@/features/catalog/types/catalog";

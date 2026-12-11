@@ -60,4 +60,4 @@ Data katalog, akun, dan pesanan datang dari backend `lumora-api` (`../lumora-api
 cp .env.example .env.local   # API_URL, default http://127.0.0.1:8080
 ```
 
-Sisa data contoh lokal hanya voucher (`data/contract/data/vouchers.json`); belum ada endpoint voucher pelanggan di backend.
+Tidak ada lagi data contoh lokal. Tipe data dari kontrak ada di `types/contract.ts` (dihasilkan oleh `npm run sync` di Data-Contract-Lumora). Teks hukum (S&K, privasi) dan halaman Tentang masih dari berkas lokal karena isinya di backend belum lengkap.

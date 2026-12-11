@@ -1,12 +1,13 @@
 import { Container } from "@/components/ui";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { SITE } from "@/config/site";
+import { getSite } from "@/lib/site";
 import { NewsletterForm } from "./newsletter-form";
 
-export function Footer() {
-  const t = useTranslations("footer");
-  const nav = useTranslations("nav");
+export async function Footer() {
+  const t = await getTranslations("footer");
+  const nav = await getTranslations("nav");
+  const SITE = await getSite();
   const columns = [
     { title: t("shop"), links: [[nav("men"), "/product?category=men"], [nav("women"), "/product?category=women"], [t("popular"), "/product"], [nav("newIn"), "/product?sort=newest"]] },
     { title: t("company"), links: [[nav("about"), "/about"], [nav("stores"), "/stores"], [nav("campaign"), "/campaign"], [nav("collection"), "/collection"]] },

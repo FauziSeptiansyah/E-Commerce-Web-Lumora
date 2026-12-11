@@ -2,9 +2,12 @@ import { Button, Card } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type * as C from "@/types/contract";
+import { ReviewForm } from "@/features/account/components/review-form";
 import { getOrder } from "@/features/order/services/order-service";
 import { formatDate, formatRupiah } from "@/lib/format";
 import { initPage, type LocaleParams } from "@/lib/page";
+import { meRequest } from "@/lib/session";
 
 function Rows({ rows }: { rows: [string, string][] }) {
   return (
@@ -25,19 +28,26 @@ export default async function OrderDetailPage(props: LocaleParams<{ invoice: str
   const order = await getOrder(invoice);
   if (!order) notFound();
   const t = await getTranslations("order");
+  const tr = await getTranslations("review");
+  const reviewed = new Set(order.status === "completed" ? ((await meRequest<C.Review[]>("/reviews?limit=200")) ?? []).map((r) => r.orderItemId) : []);
 
   return (
     <div className="space-y-4">
       <h1 className="font-serif text-2xl">{t(`status.${order.status}`)}</h1>
       <Rows rows={[[t("invoice"), order.invoice], [t("date"), formatDate(order.createdAt, locale)]]} />
-      {order.items.map(({ product, size, quantity, total }) => (
-        <Card key={`${product.id}-${size}`} className="flex gap-3">
-          <Image src={product.images.primary} alt="" sizes="64px" className="h-20 w-16 object-cover" />
-          <div className="text-sm">
-            <h2 className="font-semibold">{product.name}</h2>
-            <p className="text-xs text-muted">{product.color} / {size} × {quantity}</p>
-            <p>{formatRupiah(total)}</p>
+      {order.items.map(({ product, size, quantity, total, itemId }) => (
+        <Card key={`${product.id}-${size}`} className="space-y-4">
+          <div className="flex gap-3">
+            <Image src={product.images.primary} alt="" sizes="64px" className="h-20 w-16 object-cover" />
+            <div className="text-sm">
+              <h2 className="font-semibold">{product.name}</h2>
+              <p className="text-xs text-muted">{product.color} / {size} × {quantity}</p>
+              <p>{formatRupiah(total)}</p>
+            </div>
           </div>
+          {order.status === "completed" && itemId && (reviewed.has(itemId)
+            ? <p className="text-xs text-accent">{tr("done")}</p>
+            : <details><summary className="min-h-11 cursor-pointer text-sm underline">{tr("title")}</summary><div className="pt-4"><ReviewForm orderItemId={itemId} /></div></details>)}
         </Card>
       ))}
       <Rows rows={[[t("courier"), order.courier], [t("tracking"), order.trackingNumber ?? "—"], [t("address"), order.recipient.address], [t("phone"), order.recipient.phone]]} />

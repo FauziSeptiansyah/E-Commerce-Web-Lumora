@@ -4,7 +4,7 @@ import { Input } from "@/components/ui";
 import { useTranslations } from "next-intl";
 import { ApiForm } from "@/components/forms/api-form";
 import { saveAddress } from "@/features/account/actions";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 
 /** Tambah atau ubah satu alamat; `address` kosong berarti alamat baru. */
 export function AddressForm({ address, submitLabel }: { address?: C.CustomerAddress; submitLabel: string }) {

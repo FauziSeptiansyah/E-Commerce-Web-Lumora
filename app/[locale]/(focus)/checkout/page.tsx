@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import { listProducts } from "@/features/catalog/services/catalog-service";
 import { CheckoutView } from "@/features/order/components/checkout-view";
 import { apiGet } from "@/lib/api";

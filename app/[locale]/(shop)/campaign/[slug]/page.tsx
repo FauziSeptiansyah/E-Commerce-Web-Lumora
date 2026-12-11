@@ -9,7 +9,12 @@ import { formatDate } from "@/lib/format";
 import { initPage, type LocaleParams } from "@/lib/page";
 
 export async function generateStaticParams() {
-  return (await listCampaigns()).map(({ slug }) => ({ slug }));
+  // Bila backend belum jalan saat build, halaman dibuat saat pertama kali dibuka.
+  try {
+    return (await listCampaigns()).map(({ slug }) => ({ slug }));
+  } catch {
+    return [];
+  }
 }
 
 export default async function CampaignPage(props: LocaleParams<{ slug: string }>) {

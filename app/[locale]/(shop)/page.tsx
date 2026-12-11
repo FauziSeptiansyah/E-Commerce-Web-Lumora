@@ -4,7 +4,7 @@ import Image from "next/image";
 import { HorizontalScroll } from "@/components/motion/horizontal-scroll";
 import { ScrollWords } from "@/components/motion/scroll-words";
 import { listProducts } from "@/features/catalog/services/catalog-service";
-import { listCampaigns, listCollections, listStores } from "@/features/content/services/content-service";
+import { listCampaigns, listCollections, listHeroSlides, listStores } from "@/features/content/services/content-service";
 import { DepartmentSplit } from "@/features/home/components/department-split";
 import { HeroCarousel } from "@/features/home/components/hero-carousel";
 import { JoinBanner } from "@/features/home/components/join-banner";
@@ -14,14 +14,13 @@ import { ShopSection } from "@/features/home/components/shop-section";
 import { StoreList } from "@/features/home/components/store-list";
 import { Ticker } from "@/features/home/components/ticker";
 import { ZoomEditorial } from "@/features/home/components/zoom-editorial";
-import { heroSlides } from "@/features/home/data/hero-slides";
 import { Link } from "@/i18n/navigation";
 import { initPage, type LocaleParams } from "@/lib/page";
 
 export default async function HomePage(props: LocaleParams) {
   await initPage(props);
   const t = await getTranslations("home");
-  const [products, campaigns, collections, stores] = await Promise.all([listProducts(), listCampaigns(), listCollections(), listStores()]);
+  const [products, campaigns, collections, stores, heroSlides] = await Promise.all([listProducts(), listCampaigns(), listCollections(), listStores(), listHeroSlides()]);
 
   const slides = heroSlides.flatMap(({ productId, ...slide }) => {
     const product = products.find((p) => p.id === productId);

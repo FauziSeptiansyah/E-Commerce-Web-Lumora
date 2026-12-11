@@ -44,8 +44,14 @@ export default async function OrderDetailPage(props: LocaleParams<{ invoice: str
       <Rows rows={[[t("items"), formatRupiah(order.subtotal)], [t("shipping"), formatRupiah(order.shippingCost)], [t("discount"), formatRupiah(order.discount)], [t("grand"), formatRupiah(order.total)]]} />
       {order.status === "awaitingPayment" && (
         <>
-          <Button size="lg" block disabled>{t("pay")}</Button>
-          <p className="text-xs text-muted">{t("payDemo")}</p>
+          {order.paymentUrl ? (
+            <Button asChild size="lg" block><a href={order.paymentUrl}>{t("pay")}</a></Button>
+          ) : (
+            <>
+              <Button size="lg" block disabled>{t("pay")}</Button>
+              <p className="text-xs text-muted">{t("payDemo")}</p>
+            </>
+          )}
         </>
       )}
     </div>

@@ -51,3 +51,13 @@ Keranjang dan wishlist disimpan di browser.
 
 Saat backend sudah ada (repo terpisah), ganti isi fungsi di `features/*/services/` dengan panggilan HTTP.
 Harga dan stok wajib divalidasi ulang di server.
+
+## Backend
+
+Data katalog, akun, dan pesanan datang dari backend `lumora-api` (`../lumora-api`), yang harus berjalan lebih dulu (saat `next dev` dan `next build`).
+
+```bash
+cp .env.example .env.local   # API_URL, default http://127.0.0.1:8080
+```
+
+Sisa data contoh lokal hanya voucher (`data/contract/data/vouchers.json`); belum ada endpoint voucher pelanggan di backend.

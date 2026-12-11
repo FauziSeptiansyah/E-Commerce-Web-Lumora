@@ -160,7 +160,8 @@
     "title": "Gift cards & vouchers",
     "useBy": "Use by {date}",
     "upTo": "Up to",
-    "off": "OFF"
+    "off": "OFF",
+    "applied": "Voucher applied."
   },
   "checkout": {
     "title": "Checkout",
@@ -185,7 +186,24 @@
       "assist": "Contact support@lumora.co.id.",
       "secureTitle": "Secure payment",
       "secure": "Payments will be handled by a trusted payment provider."
-    }
+    },
+    "signInFirst": "Sign in to continue to checkout.",
+    "signIn": "Sign in",
+    "address": "Delivery address",
+    "noAddress": "No saved address yet.",
+    "addAddress": "Add address",
+    "shippingMethod": "Shipping service",
+    "paymentMethod": "Payment method",
+    "voucherDiscount": "Voucher",
+    "memberDiscount": "Member discount",
+    "shippingDiscount": "Shipping discount",
+    "calculating": "Calculating…",
+    "placing": "Placing order…",
+    "select": "Select",
+    "pm_card": "Credit/debit card",
+    "pm_virtual_account": "Virtual account",
+    "pm_qris": "QRIS",
+    "pm_ewallet": "E-wallet"
   },
   "order": {
     "title": "My Orders",
@@ -216,7 +234,7 @@
     }
   },
   "account": {
-    "greeting": "Hi, User",
+    "greeting": "Hi, {name}",
     "subtitle": "Manage your account settings and personal information.",
     "menu": "Account menu",
     "profile": "Account",
@@ -225,7 +243,11 @@
     "orders": "My orders",
     "vouchers": "Gift cards & vouchers",
     "logout": "Log out",
-    "update": "Save changes"
+    "update": "Save changes",
+    "defaultAddress": "Default",
+    "delete": "Delete",
+    "edit": "Edit",
+    "addAddress": "Add address"
   },
   "form": {
     "firstName": "First name",
@@ -245,7 +267,11 @@
     "postalCode": "Postal code",
     "select": "Select",
     "demo": "Demo: nothing was sent or saved.",
-    "mismatch": "Passwords do not match."
+    "saved": "Changes saved.",
+    "mismatch": "Passwords do not match.",
+    "addressLabel": "Address label",
+    "recipientName": "Recipient name",
+    "makeDefault": "Make default address"
   },
   "auth": {
     "signIn": "Sign in",

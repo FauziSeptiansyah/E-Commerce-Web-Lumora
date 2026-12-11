@@ -18,7 +18,12 @@ import { SITE } from "@/config/site";
 type Props = LocaleParams<{ slug: string }>;
 
 export async function generateStaticParams() {
-  return (await listProducts()).map(({ slug }) => ({ slug }));
+  // Bila backend belum jalan saat build, halaman dibuat saat pertama kali dibuka.
+  try {
+    return (await listProducts()).map(({ slug }) => ({ slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,6 +1,7 @@
 import { Button, Input } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
-import { DemoForm } from "@/components/forms/demo-form";
+import { ApiForm } from "@/components/forms/api-form";
+import { signIn } from "@/features/auth/actions";
 import { AuthSplit } from "@/features/auth/components/auth-split";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { Link } from "@/i18n/navigation";
@@ -14,10 +15,10 @@ export default async function SignInPage(props: LocaleParams) {
     <AuthSplit>
       <div>
         <AuthCard title={t("signIn")}>
-          <DemoForm submitLabel={t("signIn")}>
+          <ApiForm action={signIn} submitLabel={t("signIn")}>
             <Input label={form("email")} name="email" type="email" autoComplete="email" required />
             <Input label={form("password")} name="password" type="password" autoComplete="current-password" required />
-          </DemoForm>
+          </ApiForm>
           <Button asChild variant="link" size="inline" className="min-h-11"><Link href="/forget-password">{t("forgot")}</Link></Button>
         </AuthCard>
       </div>

@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   images: { formats: ["image/avif", "image/webp"] },
+  // Gambar produk dan konten disajikan backend.
+  async rewrites() {
+    return [{ source: "/media/:path*", destination: `${process.env.API_URL ?? "http://127.0.0.1:8080"}/media/:path*` }];
+  },
 };
 
 export default withNextIntl(nextConfig);

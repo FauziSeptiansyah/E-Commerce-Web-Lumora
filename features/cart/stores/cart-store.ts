@@ -7,6 +7,7 @@ type CartState = {
   add: (productId: string, size: Size, stock: number) => void;
   setQuantity: (productId: string, size: Size, quantity: number, stock: number) => void;
   remove: (productId: string, size: Size) => void;
+  clear: () => void;
 };
 
 const same = (line: CartLine, productId: string, size: Size) =>
@@ -35,6 +36,7 @@ export const useCart = create<CartState>()(
         })),
       remove: (productId, size) =>
         set(({ lines }) => ({ lines: lines.filter((l) => !same(l, productId, size)) })),
+      clear: () => set({ lines: [] }),
     }),
     { name: "lumora-cart" },
   ),

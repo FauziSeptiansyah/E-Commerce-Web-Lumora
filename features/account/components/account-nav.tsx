@@ -4,6 +4,7 @@ import { cn } from "@/components/ui";
 import { Gift, Heart, House, LogOut, Package, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { signOut } from "@/features/auth/actions";
 
 const links = [
   { key: "profile", href: "/account", icon: User },
@@ -29,7 +30,9 @@ export function AccountNav() {
           </Link>
         );
       })}
-      <Link href="/sign-in" className={cn(item, "border-transparent text-danger")}><LogOut className="size-4" />{t("logout")}</Link>
+      <form action={signOut} className="contents">
+        <button type="submit" className={cn(item, "border-transparent text-danger")}><LogOut className="size-4" />{t("logout")}</button>
+      </form>
     </nav>
   );
 }

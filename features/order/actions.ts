@@ -1,0 +1,65 @@
+"use server";
+
+import { apiGet, ApiError } from "@/lib/api";
+import { meRequest } from "@/lib/session";
+import type * as C from "@/data/contract/types";
+
+export type CheckoutInput = {
+  lines: { productId: string; size: string; quantity: number }[];
+  addressId: string;
+  shippingMethodId: string;
+  voucherCode: string;
+  paymentMethod: string;
+  note?: string;
+};
+
+export type Quote = {
+  itemsSubtotal: number; voucherDiscount: number; memberDiscount: number; shippingFee: number; shippingDiscount: number; grandTotal: number;
+};
+
+export type CheckoutResult =
+  | { ok: true; quote?: Quote; invoice?: string; paymentUrl?: string | null }
+  | { ok: false; error: string };
+
+/** Mengubah (produk, ukuran) di keranjang menjadi id varian yang dipakai backend. */
+async function toItems(lines: CheckoutInput["lines"]) {
+  const products = await apiGet<{ id: string; variants: { id: string; size: string }[] }[]>("products?limit=200", 0);
+  return lines.map((l) => {
+    const variant = products.find((p) => p.id === l.productId)?.variants.find((v) => v.size === l.size);
+    if (!variant) throw new ApiError("Ada barang yang sudah tidak tersedia.", 400);
+    return { variantId: variant.id, quantity: l.quantity };
+  });
+}
+
+async function body(input: CheckoutInput) {
+  return {
+    items: await toItems(input.lines),
+    addressId: input.addressId,
+    shippingMethodId: input.shippingMethodId,
+    voucherCode: input.voucherCode.trim(),
+    paymentMethod: input.paymentMethod,
+    customerNote: input.note?.trim() || null,
+  };
+}
+
+const fail = (error: unknown): CheckoutResult => ({ ok: false, error: error instanceof ApiError ? error.message : "Terjadi kesalahan. Coba lagi." });
+
+/** Hitung ulang total di server (diskon member, voucher, ongkir). */
+export async function quoteOrder(input: CheckoutInput): Promise<CheckoutResult> {
+  try {
+    const quote = await meRequest<Quote>("/checkout/quote", { method: "POST", body: await body(input) });
+    return quote ? { ok: true, quote } : { ok: false, error: "Sesi berakhir. Silakan masuk lagi." };
+  } catch (error) {
+    return fail(error);
+  }
+}
+
+export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> {
+  try {
+    const order = await meRequest<C.Order & { paymentPage?: { redirectUrl?: string } | null }>("/orders", { method: "POST", body: await body(input) });
+    if (!order) return { ok: false, error: "Sesi berakhir. Silakan masuk lagi." };
+    return { ok: true, invoice: order.orderNumber, paymentUrl: order.paymentPage?.redirectUrl ?? null };
+  } catch (error) {
+    return fail(error);
+  }
+}

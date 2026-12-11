@@ -1,7 +1,8 @@
 import { Button, Input } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
 import { BirthDateField } from "@/features/account/components/birth-date-field";
-import { DemoForm } from "@/components/forms/demo-form";
+import { ApiForm } from "@/components/forms/api-form";
+import { signUp } from "@/features/auth/actions";
 import { AuthSplit } from "@/features/auth/components/auth-split";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { PasswordFields } from "@/features/auth/components/password-fields";
@@ -15,7 +16,7 @@ export default async function SignUpPage(props: LocaleParams) {
   return (
     <AuthSplit>
     <AuthCard title={t("signUp")}>
-      <DemoForm submitLabel={t("continue")} matchPasswords>
+      <ApiForm action={signUp} submitLabel={t("continue")}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label={form("firstName")} name="firstName" autoComplete="given-name" required />
           <Input label={form("lastName")} name="lastName" autoComplete="family-name" required />
@@ -24,7 +25,7 @@ export default async function SignUpPage(props: LocaleParams) {
         <Input label={form("phone")} name="phone" type="tel" autoComplete="tel" required />
         <PasswordFields />
         <BirthDateField />
-      </DemoForm>
+      </ApiForm>
       <Button asChild variant="link" size="inline" className="min-h-11"><Link href="/sign-in">{t("haveAccount")}</Link></Button>
     </AuthCard>
     </AuthSplit>

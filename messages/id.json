@@ -160,7 +160,8 @@
     "title": "Kartu hadiah & voucher",
     "useBy": "Berlaku sampai {date}",
     "upTo": "Hingga",
-    "off": "DISKON"
+    "off": "DISKON",
+    "applied": "Voucher dipakai."
   },
   "checkout": {
     "title": "Checkout",
@@ -185,7 +186,24 @@
       "assist": "Hubungi support@lumora.co.id.",
       "secureTitle": "Pembayaran aman",
       "secure": "Pembayaran akan diproses oleh penyedia pembayaran tepercaya."
-    }
+    },
+    "signInFirst": "Masuk dulu untuk melanjutkan checkout.",
+    "signIn": "Masuk",
+    "address": "Alamat pengiriman",
+    "noAddress": "Belum ada alamat tersimpan.",
+    "addAddress": "Tambah alamat",
+    "shippingMethod": "Layanan pengiriman",
+    "paymentMethod": "Metode pembayaran",
+    "voucherDiscount": "Voucher",
+    "memberDiscount": "Diskon member",
+    "shippingDiscount": "Potongan ongkir",
+    "calculating": "Menghitung…",
+    "placing": "Memproses…",
+    "select": "Pilih",
+    "pm_card": "Kartu kredit/debit",
+    "pm_virtual_account": "Virtual account",
+    "pm_qris": "QRIS",
+    "pm_ewallet": "E-wallet"
   },
   "order": {
     "title": "Pesanan Saya",
@@ -216,7 +234,7 @@
     }
   },
   "account": {
-    "greeting": "Halo, Pengguna",
+    "greeting": "Halo, {name}",
     "subtitle": "Kelola pengaturan akun dan informasi pribadi Anda.",
     "menu": "Menu akun",
     "profile": "Akun",
@@ -225,7 +243,11 @@
     "orders": "Pesanan saya",
     "vouchers": "Kartu hadiah & voucher",
     "logout": "Keluar",
-    "update": "Simpan"
+    "update": "Simpan",
+    "defaultAddress": "Utama",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "addAddress": "Tambah alamat"
   },
   "form": {
     "firstName": "Nama depan",
@@ -245,7 +267,11 @@
     "postalCode": "Kode pos",
     "select": "Pilih",
     "demo": "Versi demo: data tidak dikirim atau disimpan.",
-    "mismatch": "Kata sandi tidak sama."
+    "saved": "Perubahan disimpan.",
+    "mismatch": "Kata sandi tidak sama.",
+    "addressLabel": "Label alamat",
+    "recipientName": "Nama penerima",
+    "makeDefault": "Jadikan alamat utama"
   },
   "auth": {
     "signIn": "Masuk",

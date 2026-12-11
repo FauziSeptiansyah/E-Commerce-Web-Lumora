@@ -6,4 +6,6 @@ export interface CartLine {
   quantity: number;
   /** Harga satuan saat transaksi (salinan di pesanan). Kosong untuk keranjang. */
   unitPrice?: number;
+  /** Id baris pesanan di backend; dipakai untuk menulis ulasan. */
+  itemId?: string;
 }

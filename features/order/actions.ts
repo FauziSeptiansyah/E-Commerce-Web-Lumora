@@ -2,7 +2,7 @@
 
 import { apiGet, ApiError } from "@/lib/api";
 import { meRequest } from "@/lib/session";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 
 export type CheckoutInput = {
   lines: { productId: string; size: string; quantity: number }[];

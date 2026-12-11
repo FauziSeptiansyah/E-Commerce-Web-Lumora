@@ -1,7 +1,7 @@
 "use client";
 
 import type { Product } from "@/types";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import { AccordionItem, Button, Card, EmptyState, Input, Select } from "@/components/ui";
 import { useTranslations } from "next-intl";
 import Image from "next/image";

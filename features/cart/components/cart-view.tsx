@@ -5,7 +5,6 @@ import { Button, Card, EmptyState } from "@/components/ui";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { VoucherForm } from "@/features/order/components/voucher-form";
 import { Link } from "@/i18n/navigation";
 import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/features/cart/stores/cart-store";
@@ -62,7 +61,6 @@ export function CartView({ products }: { products: Product[] }) {
           <span>{formatRupiah(subtotal)}</span>
         </div>
         <p className="text-xs text-muted">{t("shippingNote")}</p>
-        <VoucherForm />
         <Button asChild block size="lg"><Link href="/checkout">{t("checkout")}</Link></Button>
       </Card>
     </div>

@@ -1,11 +1,10 @@
 import type { Order, OrderStatus } from "@/types";
-import type * as C from "@/data/contract/types";
+import type * as C from "@/types/contract";
 import type { OrderDetail } from "@/features/order/types/order";
 import { listProducts } from "@/features/catalog/services/catalog-service";
 import { apiGet } from "@/lib/api";
 import { finalPrice } from "@/lib/pricing";
 import { meRequest } from "@/lib/session";
-import { vouchers } from "@/features/order/data/orders";
 
 // Pesanan pelanggan dari backend: GET /v1/me/orders (daftar) dan /v1/me/orders/{id} (rinci, dengan barang dan pengiriman).
 
@@ -23,7 +22,7 @@ function toOrder(o: ApiOrder, methods: Map<string, C.ShippingMethod>): Order {
     invoice: o.orderNumber,
     status: STATUS[o.status],
     createdAt: o.placedAt,
-    lines: (o.items ?? []).map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity, unitPrice: i.finalUnitPrice })),
+    lines: (o.items ?? []).map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity, unitPrice: i.finalUnitPrice, itemId: i.id })),
     shippingCost: o.shippingFee,
     discount: o.voucherDiscount + o.memberDiscount + o.shippingDiscount,
     courier: method ? `${method.courierName} ${method.serviceName.toUpperCase()}` : "",
@@ -56,9 +55,4 @@ export async function getOrder(invoice: string): Promise<OrderDetail | undefined
   const detail = await meRequest<ApiOrder>(`/orders/${found.id}`);
   if (!detail) return undefined;
   return { ...(await withTotals(toOrder(detail, await methodsById()), detail.grandTotal)), paymentUrl: detail.paymentPage?.redirectUrl ?? null };
-}
-
-// Voucher pelanggan belum punya endpoint; masih data contoh lokal.
-export async function listVouchers() {
-  return vouchers;
 }

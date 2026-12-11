@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/components/ui";
-import { Gift, Heart, House, LogOut, Package, User } from "lucide-react";
+import { Gift, Heart, House, LifeBuoy, LogOut, Package, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { signOut } from "@/features/auth/actions";
@@ -12,6 +12,7 @@ const links = [
   { key: "wishlist", href: "/wishlist", icon: Heart },
   { key: "orders", href: "/order-status", icon: Package },
   { key: "vouchers", href: "/gift-card-voucher", icon: Gift },
+  { key: "support", href: "/support", icon: LifeBuoy },
 ] as const;
 
 /** Horizontal tabs on phones, sidebar from md up. */

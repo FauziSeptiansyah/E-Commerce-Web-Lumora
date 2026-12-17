@@ -223,7 +223,8 @@
     "pm_card": "Credit/debit card",
     "pm_virtual_account": "Virtual account",
     "pm_qris": "QRIS",
-    "pm_ewallet": "E-wallet"
+    "pm_ewallet": "E-wallet",
+    "shipUnavailable": "Not available to {province}"
   },
   "order": {
     "title": "My Orders",
@@ -305,7 +306,8 @@
     "recovery": "Account recovery",
     "newPassword": "New password",
     "newPasswordText": "Enter the new password you want to use.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "expired": "Your session has ended. Please sign in again."
   },
   "stores": {
     "title": "Stores",

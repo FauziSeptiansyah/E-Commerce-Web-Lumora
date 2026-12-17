@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import { redirect } from "@/i18n/navigation";
 import { getProfile } from "@/lib/customer";
 import { initPage, type LocaleParams } from "@/lib/page";
+import { signInHref } from "@/lib/sign-in";
 import { AccountNav } from "@/features/account/components/account-nav";
 
 // Halaman akun hanya untuk pelanggan yang sudah masuk.
 export default async function AccountLayout({ children, params }: LocaleParams & { children: ReactNode }) {
   const { locale } = await initPage({ params });
   const profile = await getProfile();
-  if (!profile) return redirect({ href: "/sign-in", locale });
+  if (!profile) return redirect({ href: await signInHref(), locale });
   const t = await getTranslations("account");
   return (
     <Container className="grid gap-8 pb-16 pt-6 md:grid-cols-[16rem_1fr] md:gap-16 md:pb-28 md:pt-12">

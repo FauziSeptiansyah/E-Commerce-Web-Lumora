@@ -223,7 +223,8 @@
     "pm_card": "Kartu kredit/debit",
     "pm_virtual_account": "Virtual account",
     "pm_qris": "QRIS",
-    "pm_ewallet": "E-wallet"
+    "pm_ewallet": "E-wallet",
+    "shipUnavailable": "Tidak tersedia ke {province}"
   },
   "order": {
     "title": "Pesanan Saya",
@@ -305,7 +306,8 @@
     "recovery": "Pemulihan akun",
     "newPassword": "Kata sandi baru",
     "newPasswordText": "Masukkan kata sandi baru Anda.",
-    "continue": "Lanjutkan"
+    "continue": "Lanjutkan",
+    "expired": "Sesi berakhir, silakan masuk lagi."
   },
   "stores": {
     "title": "Toko",

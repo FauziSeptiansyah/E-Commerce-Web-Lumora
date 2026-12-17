@@ -8,7 +8,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useCart } from "@/features/cart/stores/cart-store";
 import { useCartItems } from "@/features/cart/hooks/use-cart-items";
-import { placeOrder, quoteOrder, type Quote } from "@/features/order/actions";
+import { placeOrder, quoteOrder, quoteShipping, type Quote, type ShippingAvailability } from "@/features/order/actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { formatRupiah } from "@/lib/format";
 import { VoucherForm } from "./voucher-form";
@@ -16,13 +16,15 @@ import { VoucherForm } from "./voucher-form";
 type Props = {
   products: Product[];
   signedIn: boolean;
+  expired?: boolean;
   addresses: C.CustomerAddress[];
   shippingMethods: C.ShippingMethod[];
   paymentMethods: C.PaymentMethod[];
 };
 
-export function CheckoutView({ products, signedIn, addresses, shippingMethods, paymentMethods }: Props) {
+export function CheckoutView({ products, signedIn, expired, addresses, shippingMethods, paymentMethods }: Props) {
   const t = useTranslations("checkout");
+  const ta = useTranslations("auth");
   const router = useRouter();
   const { hydrated, items, subtotal } = useCartItems(products);
   const [addressId, setAddressId] = useState(addresses.find((a) => a.isDefault)?.id ?? addresses[0]?.id ?? "");
@@ -33,9 +35,27 @@ export function CheckoutView({ products, signedIn, addresses, shippingMethods, p
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [availability, setAvailability] = useState<ShippingAvailability>({});
 
   const lines = items.map((i) => ({ productId: i.product.id, size: i.size, quantity: i.quantity }));
   const key = JSON.stringify([lines, addressId, shippingMethodId, voucherCode]);
+
+  const address = addresses.find((a) => a.id === addressId);
+  const shipKey = JSON.stringify([lines, addressId, voucherCode]);
+
+  // Cek layanan kurir mana yang melayani alamat ini.
+  useEffect(() => {
+    if (!signedIn || !addressId || lines.length === 0 || shippingMethods.length === 0) return;
+    let current = true;
+    void quoteShipping({ lines, addressId, voucherCode, paymentMethod, note }, shippingMethods.map((m) => m.id)).then((result) => {
+      if (!current) return;
+      setAvailability(result);
+      // Pindah otomatis bila layanan terpilih tidak melayani alamat ini.
+      setShippingMethodId((now) => result[now] !== "unavailable" ? now : shippingMethods.find((m) => result[m.id] !== "unavailable")?.id ?? now);
+    });
+    return () => { current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shipKey, signedIn]);
 
   // Hitung ulang di server setiap pilihan berubah.
   useEffect(() => {
@@ -54,7 +74,7 @@ export function CheckoutView({ products, signedIn, addresses, shippingMethods, p
     return <EmptyState title={t("empty")} action={<Button asChild><Link href="/product">{t("browse")}</Link></Button>} />;
   }
   if (!signedIn) {
-    return <EmptyState title={t("signInFirst")} action={<Button asChild><Link href="/sign-in">{t("signIn")}</Link></Button>} />;
+    return <EmptyState title={expired ? ta("expired") : t("signInFirst")} action={<Button asChild><Link href={{ pathname: "/sign-in", query: expired ? { next: "/checkout", expired: "1" } : { next: "/checkout" } }}>{t("signIn")}</Link></Button>} />;
   }
 
   const submit = async () => {
@@ -86,7 +106,11 @@ export function CheckoutView({ products, signedIn, addresses, shippingMethods, p
         <section className="space-y-4">
           <h2 className="font-serif text-xl">{t("shippingMethod")}</h2>
           <Select label={t("shippingMethod")} hideLabel value={shippingMethodId} onChange={(e) => setShippingMethodId(e.target.value)}>
-            {shippingMethods.map((m) => <option key={m.id} value={m.id}>{m.courierName} {m.serviceName}</option>)}
+            {shippingMethods.map((m) => {
+              const state = availability[m.id];
+              const label = typeof state === "number" ? ` — ${formatRupiah(state)}` : state === "unavailable" ? ` — ${t("shipUnavailable", { province: address?.province ?? "" })}` : "";
+              return <option key={m.id} value={m.id} disabled={state === "unavailable"}>{m.courierName} {m.serviceName}{label}</option>;
+            })}
           </Select>
         </section>
         <section className="space-y-4">

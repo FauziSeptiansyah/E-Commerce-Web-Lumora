@@ -4,12 +4,13 @@ import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { API_URL, ApiError } from "@/lib/api";
 import { clearToken, meRequest, setToken } from "@/lib/session";
+import { safeNext } from "@/lib/sign-in";
 
 export type FormState = { error: string; ok?: boolean };
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim();
 
-async function authenticate(path: "login" | "register", payload: Record<string, unknown>, remember: boolean): Promise<FormState> {
+async function authenticate(path: "login" | "register", payload: Record<string, unknown>, remember: boolean, next?: string | null): Promise<FormState> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/v1/auth/${path}`, {
@@ -30,12 +31,13 @@ async function authenticate(path: "login" | "register", payload: Record<string, 
     return { error: message };
   }
   await setToken(body.data.token, body.data.expiresAt, remember);
-  redirect({ href: "/account", locale: await getLocale() });
+  // Kembali ke halaman yang meminta masuk (mis. checkout); tanpa itu, ke akun.
+  redirect({ href: next ?? "/account", locale: await getLocale() });
   return { error: "" };
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
-  return authenticate("login", { email: text(form, "email"), password: String(form.get("password") ?? "") }, true);
+  return authenticate("login", { email: text(form, "email"), password: String(form.get("password") ?? "") }, true, safeNext(form.get("next")));
 }
 
 export async function signUp(_: FormState, form: FormData): Promise<FormState> {

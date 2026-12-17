@@ -6,11 +6,11 @@ import { getProfile } from "@/lib/customer";
 import { initPage, type LocaleParams } from "@/lib/page";
 import { meRequest } from "@/lib/session";
 
-// Saldo dan riwayat kredit toko (/v1/me/store-credit). Kode voucher dimasukkan saat checkout dan diperiksa server.
+// Voucher yang bisa dipakai (/v1/me/vouchers; bila backend belum menyediakan, bagian ini kosong), saldo dan riwayat kredit toko (/v1/me/store-credit). Kode voucher dimasukkan saat checkout dan diperiksa server.
 export default async function VoucherPage(props: LocaleParams) {
   const { locale } = await initPage(props);
   const t = await getTranslations("voucher");
-  const [profile, history, vouchers] = await Promise.all([getProfile(), meRequest<C.StoreCreditTransaction[]>("/store-credit?limit=50"), meRequest<C.Voucher[]>("/vouchers")]);
+  const [profile, history, vouchers] = await Promise.all([getProfile(), meRequest<C.StoreCreditTransaction[]>("/store-credit?limit=50"), meRequest<C.Voucher[]>("/vouchers").catch(() => null)]);
   return (
     <>
       <h1 className="mb-6 font-serif text-3xl !font-extralight uppercase md:mb-8 md:text-5xl">{t("title")}</h1>

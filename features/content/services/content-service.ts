@@ -1,6 +1,7 @@
 import type { Editorial, Locale, Store } from "@/types";
 import type * as C from "@/types/contract";
-import { apiGet, mediaIndex, toImage } from "@/lib/api";
+import { notFound } from "next/navigation";
+import { ApiError, apiGet, mediaIndex, toImage } from "@/lib/api";
 import type { LegalDocument } from "@/types";
 
 async function editorials(type: C.EditorialType): Promise<Editorial[]> {
@@ -22,7 +23,7 @@ export async function listStores(): Promise<Store[]> {
 
 /** Halaman statis dari backend (/v1/pages/{slug}): about, terms-of-service, privacy-policy. */
 export async function getPage(locale: Locale, slug: "about" | "terms-of-service" | "privacy-policy"): Promise<LegalDocument> {
-  const page = await apiGet<C.Page>(`pages/${slug}`);
+  const page = await apiGet<C.Page>(`pages/${slug}`).catch((e) => { if (e instanceof ApiError && e.status === 404) notFound(); throw e; });
   return { title: page.title[locale], sections: page.content[locale].map((s) => ({ heading: s.heading, content: s.paragraphs })) };
 }
 

@@ -1,17 +1,19 @@
 import { getTranslations } from "next-intl/server";
-import { DemoForm } from "@/components/forms/demo-form";
 import { AuthSplit } from "@/features/auth/components/auth-split";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { PasswordFields } from "@/features/auth/components/password-fields";
+import { ResendCode } from "@/features/auth/components/resend-code";
+import { ResetPasswordForm } from "@/features/auth/components/reset-password-form";
 import { initPage, type LocaleParams } from "@/lib/page";
 
-export default async function NewPasswordPage(props: LocaleParams) {
+export default async function NewPasswordPage(props: LocaleParams & { searchParams: Promise<{ email?: string }> }) {
   await initPage(props);
+  const { email = "" } = await props.searchParams;
   const t = await getTranslations("auth");
   return (
     <AuthSplit>
     <AuthCard title={t("newPassword")} description={t("newPasswordText")}>
-      <DemoForm submitLabel={t("continue")} matchPasswords><PasswordFields /></DemoForm>
+      <ResetPasswordForm email={email} />
+      {email && <ResendCode email={email} />}
     </AuthCard>
     </AuthSplit>
   );

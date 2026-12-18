@@ -252,7 +252,18 @@
       "returnRequested": "Retur diajukan",
       "refunded": "Dana dikembalikan",
       "closed": "Batal & retur"
-    }
+    },
+    "trackingEmpty": {
+      "awaitingPayment": "Menunggu pembayaran. Nomor resi muncul setelah pesanan dikirim.",
+      "packed": "Pesanan sedang dikemas. Nomor resi muncul setelah pesanan dikirim.",
+      "shipping": "Nomor resi belum diisi oleh toko.",
+      "completed": "—",
+      "cancelled": "—",
+      "returnRequested": "—",
+      "refunded": "—"
+    },
+    "copy": "Salin",
+    "copied": "Tersalin"
   },
   "account": {
     "greeting": "Halo, {name}",
@@ -305,9 +316,15 @@
     "haveAccount": "Sudah punya akun? Masuk",
     "recovery": "Pemulihan akun",
     "newPassword": "Kata sandi baru",
-    "newPasswordText": "Masukkan kata sandi baru Anda.",
+    "newPasswordText": "Masukkan kode dari email dan kata sandi baru Anda.",
     "continue": "Lanjutkan",
-    "expired": "Sesi berakhir, silakan masuk lagi."
+    "expired": "Sesi berakhir, silakan masuk lagi.",
+    "recoveryText": "Masukkan email akun Anda. Kami kirim kode 6 digit untuk mengatur ulang kata sandi.",
+    "code": "Kode verifikasi",
+    "codeHint": "6 digit dari email. Berlaku 15 menit.",
+    "resend": "Kirim ulang kode",
+    "resetDone": "Kata sandi diperbarui. Silakan masuk.",
+    "sendCode": "Kirim kode"
   },
   "stores": {
     "title": "Toko",

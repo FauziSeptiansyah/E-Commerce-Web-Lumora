@@ -280,7 +280,12 @@
     "delete": "Delete",
     "edit": "Edit",
     "addAddress": "Add address",
-    "support": "Help"
+    "support": "Help",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordChanged": "Password updated.",
+    "change": "Change password"
   },
   "form": {
     "firstName": "First name",

@@ -21,6 +21,7 @@ Semua perubahan web yang perlu diketahui, disusun menurut waktu catatan dibuat.
 
 | Waktu | Catatan |
 |---|---|
+| 2026-12-18 17:27 | [Ubah kata sandi di halaman Akun](2026-12-18_1727.md) |
 | 2026-12-18 16:28 | [Lupa kata sandi di web memakai kode email dari backend](2026-12-18_1628.md) |
 | 2026-12-18 16:13 | [Nomor resi: penjelasan bila belum ada dan tombol salin](2026-12-18_1613.md) |
 | 2026-12-14 13:59 | [Pemeriksaan ongkir per alamat di checkout dan penanganan sesi pelanggan berakhir](2026-12-14_1359.md) |

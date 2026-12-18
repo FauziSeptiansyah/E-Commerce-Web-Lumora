@@ -2,7 +2,7 @@ import { Input } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
 import { BirthDateField } from "@/features/account/components/birth-date-field";
 import { ApiForm } from "@/components/forms/api-form";
-import { updateProfile } from "@/features/auth/actions";
+import { changePassword, updateProfile } from "@/features/auth/actions";
 import { getProfile } from "@/lib/customer";
 import { initPage, type LocaleParams } from "@/lib/page";
 
@@ -23,6 +23,13 @@ export default async function AccountPage(props: LocaleParams) {
         <Input label={t("email")} name="email" type="email" autoComplete="email" defaultValue={profile?.email} readOnly />
         <Input label={t("phone")} name="phone" type="tel" autoComplete="tel" defaultValue={profile?.phone ?? ""} required />
         <BirthDateField defaultValue={profile?.birthDate} />
+      </ApiForm>
+
+      <h2 className="mb-4 mt-12 font-serif text-2xl !font-extralight uppercase md:text-3xl">{account("changePassword")}</h2>
+      <ApiForm action={changePassword} submitLabel={account("change")}>
+        <Input label={account("currentPassword")} name="currentPassword" type="password" autoComplete="current-password" required />
+        <Input label={account("newPassword")} hint={t("passwordHint")} name="newPassword" type="password" autoComplete="new-password" minLength={8} required />
+        <Input label={t("confirmPassword")} name="confirmPassword" type="password" autoComplete="new-password" minLength={8} required />
       </ApiForm>
     </>
   );

@@ -1,15 +1,17 @@
 import { Button, Card } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import type * as C from "@/types/contract";
+import { CopyText } from "@/features/order/components/copy-text";
 import { ReviewForm } from "@/features/account/components/review-form";
 import { getOrder } from "@/features/order/services/order-service";
 import { formatDate, formatRupiah } from "@/lib/format";
 import { initPage, type LocaleParams } from "@/lib/page";
 import { meRequest } from "@/lib/session";
 
-function Rows({ rows }: { rows: [string, string][] }) {
+function Rows({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <Card>
       <dl className="space-y-2 text-sm">
@@ -50,7 +52,7 @@ export default async function OrderDetailPage(props: LocaleParams<{ invoice: str
             : <details><summary className="min-h-11 cursor-pointer text-sm underline">{tr("title")}</summary><div className="pt-4"><ReviewForm orderItemId={itemId} /></div></details>)}
         </Card>
       ))}
-      <Rows rows={[[t("courier"), order.courier], [t("tracking"), order.trackingNumber ?? "—"], [t("address"), order.recipient.address], [t("phone"), order.recipient.phone]]} />
+      <Rows rows={[[t("courier"), order.courier || "—"], [t("tracking"), order.trackingNumber ? <CopyText value={order.trackingNumber} /> : t(`trackingEmpty.${order.status}` as never)], [t("address"), order.recipient.address], [t("phone"), order.recipient.phone]]} />
       <Rows rows={[[t("items"), formatRupiah(order.subtotal)], [t("shipping"), formatRupiah(order.shippingCost)], [t("discount"), formatRupiah(order.discount)], [t("grand"), formatRupiah(order.total)]]} />
       {order.status === "awaitingPayment" && (
         <>

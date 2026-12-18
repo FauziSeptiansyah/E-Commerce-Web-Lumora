@@ -252,7 +252,18 @@
       "returnRequested": "Return requested",
       "refunded": "Refunded",
       "closed": "Cancelled & returns"
-    }
+    },
+    "trackingEmpty": {
+      "awaitingPayment": "Awaiting payment. The tracking number appears once the order ships.",
+      "packed": "Your order is being packed. The tracking number appears once it ships.",
+      "shipping": "The store has not entered a tracking number yet.",
+      "completed": "—",
+      "cancelled": "—",
+      "returnRequested": "—",
+      "refunded": "—"
+    },
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "account": {
     "greeting": "Hi, {name}",
@@ -305,9 +316,15 @@
     "haveAccount": "Already have an account? Sign in",
     "recovery": "Account recovery",
     "newPassword": "New password",
-    "newPasswordText": "Enter the new password you want to use.",
+    "newPasswordText": "Enter the code from the email and your new password.",
     "continue": "Continue",
-    "expired": "Your session has ended. Please sign in again."
+    "expired": "Your session has ended. Please sign in again.",
+    "recoveryText": "Enter your account email. We will send a 6-digit code to reset your password.",
+    "code": "Verification code",
+    "codeHint": "6 digits from the email. Valid for 15 minutes.",
+    "resend": "Resend code",
+    "resetDone": "Password updated. Please sign in.",
+    "sendCode": "Send code"
   },
   "stores": {
     "title": "Stores",

@@ -21,6 +21,8 @@ Semua perubahan web yang perlu diketahui, disusun menurut waktu catatan dibuat.
 
 | Waktu | Catatan |
 |---|---|
+| 2026-12-18 16:28 | [Lupa kata sandi di web memakai kode email dari backend](2026-12-18_1628.md) |
+| 2026-12-18 16:13 | [Nomor resi: penjelasan bila belum ada dan tombol salin](2026-12-18_1613.md) |
 | 2026-12-14 13:59 | [Pemeriksaan ongkir per alamat di checkout dan penanganan sesi pelanggan berakhir](2026-12-14_1359.md) |
 | 2026-12-12 00:15 | [Seluruh data web kini dari API dan folder data lokal dihapus](2026-12-12_0015.md) |
 | 2026-12-11 23:29 | [Web disambungkan ke backend lumora-api](2026-12-11_2329.md) |

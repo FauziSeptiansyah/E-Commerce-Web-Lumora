@@ -280,7 +280,12 @@
     "delete": "Hapus",
     "edit": "Ubah",
     "addAddress": "Tambah alamat",
-    "support": "Bantuan"
+    "support": "Bantuan",
+    "changePassword": "Ubah kata sandi",
+    "currentPassword": "Kata sandi saat ini",
+    "newPassword": "Kata sandi baru",
+    "passwordChanged": "Kata sandi diperbarui.",
+    "change": "Ubah kata sandi"
   },
   "form": {
     "firstName": "Nama depan",

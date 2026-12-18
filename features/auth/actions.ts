@@ -3,7 +3,7 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { API_URL, ApiError } from "@/lib/api";
-import { clearToken, meRequest, setToken } from "@/lib/session";
+import { clearToken, getToken, meRequest, setToken } from "@/lib/session";
 import { safeNext } from "@/lib/sign-in";
 
 export type FormState = { error: string; ok?: boolean; message?: string };
@@ -70,6 +70,32 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
     return { error: error instanceof ApiError ? error.message : "Gagal menyimpan." };
   }
   return { error: "", ok: true };
+}
+
+/** Ubah kata sandi saat sudah masuk: PUT /v1/me/password (204 bila berhasil). */
+export async function changePassword(_: FormState, form: FormData): Promise<FormState> {
+  const currentPassword = String(form.get("currentPassword") ?? "");
+  const newPassword = String(form.get("newPassword") ?? "");
+  if (newPassword !== String(form.get("confirmPassword") ?? "")) return { error: "Kata sandi tidak sama." };
+  if (newPassword.length < 8) return { error: "Kata sandi baru minimal 8 karakter." };
+  const token = await getToken();
+  if (!token) return { error: "Sesi berakhir. Silakan masuk lagi." };
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/v1/me/password`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ currentPassword, newPassword }),
+      cache: "no-store",
+    });
+  } catch {
+    return { error: "API tidak bisa dihubungi. Pastikan backend berjalan." };
+  }
+  if (response.status === 204) return { error: "", message: "Kata sandi diperbarui." };
+  if (response.status === 401) return { error: "Sesi berakhir. Silakan masuk lagi." };
+  if (response.status === 429) return { error: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." };
+  const body = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
+  return { error: body?.error?.message ?? `Gagal (${response.status}).` };
 }
 
 /** Pesan galat untuk jawaban endpoint lupa kata sandi. */

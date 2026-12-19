@@ -285,7 +285,12 @@
     "currentPassword": "Current password",
     "newPassword": "New password",
     "passwordChanged": "Password updated.",
-    "change": "Change password"
+    "change": "Change password",
+    "notifications": "Notifications",
+    "notificationsEmpty": "No notifications yet.",
+    "unread": "Unread",
+    "promoTitle": "Promos and news",
+    "promoText": "Send me flash sale, voucher, and campaign notifications. Order updates are always sent."
   },
   "form": {
     "firstName": "First name",

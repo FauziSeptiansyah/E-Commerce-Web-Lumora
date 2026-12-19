@@ -6,6 +6,7 @@ import { getProfile } from "@/lib/customer";
 import { initPage, type LocaleParams } from "@/lib/page";
 import { signInHref } from "@/lib/sign-in";
 import { AccountNav } from "@/features/account/components/account-nav";
+import { getUnreadCount } from "@/features/notifications/service";
 
 // Halaman akun hanya untuk pelanggan yang sudah masuk.
 export default async function AccountLayout({ children, params }: LocaleParams & { children: ReactNode }) {
@@ -20,7 +21,7 @@ export default async function AccountLayout({ children, params }: LocaleParams &
           <p className="font-serif text-3xl">{t("greeting", { name: profile.firstName })}</p>
           <p className="text-xs text-muted">{t("subtitle")}</p>
         </div>
-        <AccountNav />
+        <AccountNav unread={await getUnreadCount()} />
       </aside>
       <div className="w-full min-w-0 max-w-5xl">{children}</div>
     </Container>

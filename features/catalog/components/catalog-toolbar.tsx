@@ -1,19 +1,19 @@
 "use client";
 
 import type { Category } from "@/types";
-import { Button, Select, Sheet } from "@/components/ui";
-import { SlidersHorizontal } from "lucide-react";
+import { Select } from "@/components/ui";
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { SORT_KEYS } from "@/features/catalog/constants/sort";
 import type { CatalogFilters, SortKey } from "@/features/catalog/types/catalog";
+
+const TABS = ["", "men", "women"] as const;
 
 /** Filter state lives in the URL so results can be shared and survive reloads. */
 export function CatalogToolbar({ category, inStock, sort, q, count }: CatalogFilters & { count: number }) {
   const t = useTranslations("catalog");
   const router = useRouter();
-  const [open, setOpen] = useState(false);
 
   const apply = (change: Partial<CatalogFilters>) => {
     const next = { category, inStock, sort, q, ...change };
@@ -26,40 +26,46 @@ export function CatalogToolbar({ category, inStock, sort, q, count }: CatalogFil
   };
 
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-y border-line py-3">
-      <Sheet
-        open={open}
-        onOpenChange={setOpen}
-        side="bottom"
-        title={t("filter")}
-        closeLabel={t("close")}
-        trigger={
-          <Button variant="subtle">
-            <SlidersHorizontal className="size-4" /> {t("filter")}
-          </Button>
-        }
-      >
-        <div className="space-y-5">
-          <Select label={t("category")} value={category ?? ""} onChange={(e) => apply({ category: (e.target.value || undefined) as Category | undefined })}>
-            <option value="">{t("all")}</option>
-            <option value="men">{t("men")}</option>
-            <option value="women">{t("women")}</option>
-          </Select>
-          <label className="flex min-h-11 items-center gap-3 text-sm">
-            <input type="checkbox" className="size-5 accent-ink" checked={inStock} onChange={(e) => apply({ inStock: e.target.checked })} />
-            {t("inStockOnly")}
-          </label>
-          <Button block onClick={() => setOpen(false)}>{t("showResults", { count })}</Button>
-        </div>
-      </Sheet>
-      <p className="order-last w-full text-xs text-muted sm:order-none sm:w-auto sm:self-center">{t("results", { count })}</p>
-      <div className="min-w-0 flex-1 sm:max-w-56">
-        <Select label={t("sortBy")} hideLabel className="h-11" value={sort} onChange={(e) => apply({ sort: e.target.value as SortKey })}>
-          {SORT_KEYS.map((key) => (
-            <option key={key} value={key}>{t(`sort.${key}`)}</option>
-          ))}
-        </Select>
+    <div className="mb-6 space-y-3">
+      {/* Kategori: kontrol segmen selebar layar, satu ketukan. */}
+      <div role="tablist" aria-label={t("category")} className="grid grid-cols-3 gap-1 rounded-full border border-line bg-surface p-1">
+        {TABS.map((key) => {
+          const active = (category ?? "") === key;
+          return (
+            <button
+              key={key || "all"}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => apply({ category: (key || undefined) as Category | undefined })}
+              className={`h-10 rounded-full text-xs font-semibold uppercase tracking-widest transition-colors ${active ? "bg-ink text-canvas" : "text-muted hover:text-ink"}`}
+            >
+              {key ? t(key) : t("all")}
+            </button>
+          );
+        })}
       </div>
+
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          aria-pressed={inStock}
+          onClick={() => apply({ inStock: !inStock })}
+          className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors ${inStock ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-ink"}`}
+        >
+          {inStock && <Check className="size-4" aria-hidden />}
+          {t("inStockOnly")}
+        </button>
+        <div className="min-w-0 flex-1 sm:max-w-56 sm:ml-auto">
+          <Select label={t("sortBy")} hideLabel className="h-11 rounded-full" value={sort} onChange={(e) => apply({ sort: e.target.value as SortKey })}>
+            {SORT_KEYS.map((key) => (
+              <option key={key} value={key}>{t(`sort.${key}`)}</option>
+            ))}
+          </Select>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted" role="status">{t("results", { count })}</p>
     </div>
   );
 }

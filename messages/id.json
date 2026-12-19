@@ -285,7 +285,12 @@
     "currentPassword": "Kata sandi saat ini",
     "newPassword": "Kata sandi baru",
     "passwordChanged": "Kata sandi diperbarui.",
-    "change": "Ubah kata sandi"
+    "change": "Ubah kata sandi",
+    "notifications": "Notifikasi",
+    "notificationsEmpty": "Belum ada notifikasi.",
+    "unread": "Belum dibaca",
+    "promoTitle": "Promo dan kabar terbaru",
+    "promoText": "Kirimi saya notifikasi flash sale, voucher, dan kampanye. Kabar pesanan tetap dikirim."
   },
   "form": {
     "firstName": "Nama depan",

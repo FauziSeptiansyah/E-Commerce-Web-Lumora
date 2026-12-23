@@ -2,8 +2,9 @@ import { Button, Card } from "@/components/ui";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type * as C from "@/types/contract";
+import { TrackingSection } from "@/features/order/components/tracking-section";
 import { CopyText } from "@/features/order/components/copy-text";
 import { ReviewForm } from "@/features/account/components/review-form";
 import { getOrder } from "@/features/order/services/order-service";
@@ -28,6 +29,17 @@ function Rows({ rows }: { rows: [string, ReactNode][] }) {
 export default async function OrderDetailPage(props: LocaleParams<{ invoice: string }>) {
   const { invoice, locale } = await initPage(props);
   const order = await getOrder(invoice);
+  if (order?.status === "awaitingPayment") {
+    // Webhook Midtrans bisa terlambat atau tidak sampai; tanyakan langsung agar pesanan yang sudah dibayar tidak tertahan.
+    let synced: { status?: string } | null = null;
+    try {
+      synced = await meRequest<{ status?: string }>(`/orders/${order.id}/sync-payment`, { method: "POST" });
+    } catch {
+      /* dibatasi 10 kali per 5 menit; status lama tetap ditampilkan */
+    }
+    // Permintaan GET yang sama dalam satu render dipakai ulang oleh Next.js, jadi muat ulang halaman agar data baru terambil.
+    if (synced?.status && synced.status !== "pending_payment") redirect(`/${locale}/order-status/${invoice}`);
+  }
   if (!order) notFound();
   const t = await getTranslations("order");
   const tr = await getTranslations("review");
@@ -52,6 +64,7 @@ export default async function OrderDetailPage(props: LocaleParams<{ invoice: str
             : <details><summary className="min-h-11 cursor-pointer text-sm underline">{tr("title")}</summary><div className="pt-4"><ReviewForm orderItemId={itemId} /></div></details>)}
         </Card>
       ))}
+      <TrackingSection order={order} />
       <Rows rows={[[t("courier"), order.courier || "—"], [t("tracking"), order.trackingNumber ? <CopyText value={order.trackingNumber} /> : t(`trackingEmpty.${order.status}` as never)], [t("address"), order.recipient.address], [t("phone"), order.recipient.phone]]} />
       <Rows rows={[[t("items"), formatRupiah(order.subtotal)], [t("shipping"), formatRupiah(order.shippingCost)], [t("discount"), formatRupiah(order.discount)], [t("grand"), formatRupiah(order.total)]]} />
       {order.status === "awaitingPayment" && (

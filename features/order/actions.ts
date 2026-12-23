@@ -15,6 +15,10 @@ export type CheckoutInput = {
 
 export type Quote = {
   itemsSubtotal: number; voucherDiscount: number; memberDiscount: number; shippingFee: number; shippingDiscount: number; grandTotal: number;
+  /** Perkiraan lama kirim dari kurir, mis. "2-3"; kosong bila backend memakai tarif toko. */
+  shippingEtdDays?: string;
+  /** "biteship" = tarif kurir; "store" = tarif zona toko (cadangan bila Biteship tidak bisa dipakai). */
+  shippingSource?: "biteship" | "store";
 };
 
 export type CheckoutResult =
@@ -55,7 +59,7 @@ export async function quoteOrder(input: CheckoutInput): Promise<CheckoutResult> 
 }
 
 /** Ongkir tiap layanan ke alamat ini; "unavailable" bila kurir tidak melayani provinsinya. */
-export type ShippingAvailability = Record<string, number | "unavailable" | "unknown">;
+export type ShippingAvailability = Record<string, { fee: number; etdDays?: string } | "unavailable" | "unknown">;
 
 export async function quoteShipping(input: Omit<CheckoutInput, "shippingMethodId">, methodIds: string[]): Promise<ShippingAvailability> {
   try {
@@ -63,7 +67,7 @@ export async function quoteShipping(input: Omit<CheckoutInput, "shippingMethodId
     const entries = await Promise.all(methodIds.map(async (id) => {
       try {
         const quote = await meRequest<Quote>("/checkout/quote", { method: "POST", body: { ...base, shippingMethodId: id } });
-        return [id, quote ? quote.shippingFee : "unknown"] as const;
+        return [id, quote ? { fee: quote.shippingFee, etdDays: quote.shippingEtdDays } : "unknown"] as const;
       } catch (error) {
         // Pesan backend: "layanan kurir tidak tersedia untuk provinsi ...". Galat lain (stok, voucher) bukan soal kurir.
         return [id, error instanceof ApiError && /kurir/i.test(error.message) ? "unavailable" : "unknown"] as const;

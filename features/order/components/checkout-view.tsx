@@ -108,7 +108,7 @@ export function CheckoutView({ products, signedIn, expired, addresses, shippingM
           <Select label={t("shippingMethod")} hideLabel value={shippingMethodId} onChange={(e) => setShippingMethodId(e.target.value)}>
             {shippingMethods.map((m) => {
               const state = availability[m.id];
-              const label = typeof state === "number" ? ` — ${formatRupiah(state)}` : state === "unavailable" ? ` — ${t("shipUnavailable", { province: address?.province ?? "" })}` : "";
+              const label = typeof state === "object" ? ` — ${formatRupiah(state.fee)}${state.etdDays ? ` · ${t("shipEta", { days: state.etdDays })}` : ""}` : state === "unavailable" ? ` — ${t("shipUnavailable", { province: address?.province ?? "" })}` : "";
               return <option key={m.id} value={m.id} disabled={state === "unavailable"}>{m.courierName} {m.serviceName}{label}</option>;
             })}
           </Select>
@@ -145,6 +145,7 @@ export function CheckoutView({ products, signedIn, expired, addresses, shippingM
             {quote && row(t("shippingDiscount"), quote.shippingDiscount, true)}
             <div className="flex justify-between text-lg font-semibold"><dt>{t("total")}</dt><dd>{quote ? formatRupiah(quote.grandTotal) : t("calculating")}</dd></div>
           </dl>
+          {quote?.shippingSource === "store" && <p className="text-xs text-muted">{t("shipStore")}</p>}
           <Button type="button" size="lg" block disabled={busy || !quote} onClick={submit}>{busy ? t("placing") : t("placeOrder")}</Button>
           <p role="status" className="text-sm text-danger">{error}</p>
         </Card>

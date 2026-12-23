@@ -224,7 +224,9 @@
     "pm_virtual_account": "Virtual account",
     "pm_qris": "QRIS",
     "pm_ewallet": "E-wallet",
-    "shipUnavailable": "Not available to {province}"
+    "shipUnavailable": "Not available to {province}",
+    "shipEta": "est. {days} days",
+    "shipStore": "Shipping uses the store's rate, not the courier's live rate."
   },
   "order": {
     "title": "My Orders",
@@ -393,5 +395,47 @@
       "in_progress": "In progress",
       "closed": "Closed"
     }
+  },
+  "tracking": {
+    "openBiteship": "View on Biteship",
+    "events": {
+      "confirmed": "Shipment received",
+      "scheduled": "Pickup scheduled",
+      "allocated": "Courier assigned",
+      "pickingup": "Courier heading to pickup",
+      "picked": "Picked up by courier",
+      "intransit": "In transit",
+      "droppingoff": "Out for delivery",
+      "delivered": "Delivered",
+      "onhold": "On hold",
+      "rejected": "Rejected",
+      "couriernotfound": "No courier found",
+      "cancelled": "Shipment cancelled",
+      "returnintransit": "Returning to seller",
+      "returned": "Returned",
+      "disposed": "Disposed"
+    },
+    "waiting": "The seller is preparing your package.",
+    "problem": "There is a delivery problem. Please contact support.",
+    "created": "Order placed",
+    "steps": {
+      "packed": "Packed",
+      "pickup": "Awaiting courier",
+      "transit": "In transit",
+      "delivering": "Out for delivery",
+      "delivered": "Delivered"
+    },
+    "title": "Track package",
+    "empty": "No updates from the courier yet. Please check again later.",
+    "history": "History",
+    "status": "Courier status",
+    "error": "Courier history could not be loaded. Please reload in a moment.",
+    "origin": "Store",
+    "destination": "Destination",
+    "map": "Approximate package route map",
+    "approx": "Approximate: map points are city centres, not the courier's position.",
+    "legendLast": "Estimated position",
+    "legendPassed": "Passed through",
+    "legendDestination": "Destination"
   }
 }

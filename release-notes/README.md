@@ -21,6 +21,7 @@ Semua perubahan web yang perlu diketahui, disusun menurut waktu catatan dibuat.
 
 | Waktu | Catatan |
 |---|---|
+| 2026-12-22 21:23 | [Lacak paket Biteship di status pesanan dan estimasi kirim di checkout](2026-12-22_2123.md) |
 | 2026-12-20 01:04 | [Halaman Notifikasi dan saklar terima promo di akun](2026-12-20_0104.md) |
 | 2026-12-18 18:24 | [Filter daftar produk didesain ulang (segmen, chip stok, urutan)](2026-12-18_1824.md) |
 | 2026-12-18 17:27 | [Ubah kata sandi di halaman Akun](2026-12-18_1727.md) |

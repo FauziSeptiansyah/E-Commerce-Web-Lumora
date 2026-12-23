@@ -224,7 +224,9 @@
     "pm_virtual_account": "Virtual account",
     "pm_qris": "QRIS",
     "pm_ewallet": "E-wallet",
-    "shipUnavailable": "Tidak tersedia ke {province}"
+    "shipUnavailable": "Tidak tersedia ke {province}",
+    "shipEta": "estimasi {days} hari",
+    "shipStore": "Ongkir memakai tarif toko, bukan tarif kurir langsung."
   },
   "order": {
     "title": "Pesanan Saya",
@@ -393,5 +395,47 @@
       "in_progress": "Diproses",
       "closed": "Selesai"
     }
+  },
+  "tracking": {
+    "openBiteship": "Lihat di Biteship",
+    "events": {
+      "confirmed": "Pengiriman diterima",
+      "scheduled": "Penjemputan dijadwalkan",
+      "allocated": "Kurir ditugaskan",
+      "pickingup": "Kurir menuju penjemputan",
+      "picked": "Paket dijemput kurir",
+      "intransit": "Paket dalam perjalanan",
+      "droppingoff": "Paket diantar ke alamat",
+      "delivered": "Paket sampai",
+      "onhold": "Pengiriman ditahan",
+      "rejected": "Pengiriman ditolak",
+      "couriernotfound": "Kurir tidak ditemukan",
+      "cancelled": "Pengiriman dibatalkan",
+      "returnintransit": "Paket dikembalikan ke penjual",
+      "returned": "Paket sudah kembali",
+      "disposed": "Paket dimusnahkan"
+    },
+    "waiting": "Paket sedang disiapkan penjual.",
+    "problem": "Pengiriman bermasalah. Hubungi bantuan.",
+    "created": "Pesanan dibuat",
+    "steps": {
+      "packed": "Dikemas",
+      "pickup": "Menunggu kurir",
+      "transit": "Dalam perjalanan",
+      "delivering": "Diantar",
+      "delivered": "Sampai"
+    },
+    "title": "Lacak paket",
+    "empty": "Belum ada riwayat dari kurir. Coba lagi beberapa saat lagi.",
+    "history": "Riwayat",
+    "status": "Status kurir",
+    "error": "Riwayat kurir belum bisa dimuat. Muat ulang halaman beberapa saat lagi.",
+    "origin": "Toko",
+    "destination": "Tujuan",
+    "map": "Peta perkiraan perjalanan paket",
+    "approx": "Perkiraan: titik di peta adalah pusat kota, bukan posisi kurir.",
+    "legendLast": "Perkiraan posisi",
+    "legendPassed": "Kota dilewati",
+    "legendDestination": "Tujuan"
   }
 }

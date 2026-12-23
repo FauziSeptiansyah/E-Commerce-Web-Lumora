@@ -19,6 +19,7 @@ function toOrder(o: ApiOrder, methods: Map<string, C.ShippingMethod>): Order {
   const method = o.shipment ? methods.get(o.shipment.methodId) : undefined;
   const a = o.shippingAddress;
   return {
+    id: o.id,
     invoice: o.orderNumber,
     status: STATUS[o.status],
     createdAt: o.placedAt,

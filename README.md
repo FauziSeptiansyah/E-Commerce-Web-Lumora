@@ -61,3 +61,7 @@ cp .env.example .env.local   # API_URL, default http://127.0.0.1:8080
 ```
 
 Tidak ada lagi data contoh lokal. Tipe data dari kontrak ada di `types/contract.ts` (dihasilkan oleh `npm run sync` di Data-Contract-Lumora). Teks hukum (S&K, privasi) dan halaman Tentang masih dari berkas lokal karena isinya di backend belum lengkap.
+
+## Hak cipta
+
+© 2026 Fauzi Septiansyah dan kontributor. Semua hak dilindungi. Kode ini hanya untuk dilihat, tidak boleh disalin, diubah, disebarkan, atau digunakan ulang tanpa izin tertulis.
